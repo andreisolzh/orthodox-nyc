@@ -40,8 +40,12 @@ const CROSS = (src.match(/<div class="brand">(<svg[\s\S]*?<\/svg>)/) || [])[1];
 const TAGLINE = (src.match(/<header class="mast">[\s\S]*?<p>([\s\S]*?)<\/p>/) || [])[1];
 const FOOT_TEXT = (src.match(/<footer class="wrap foot"><p>([\s\S]*?)<\/p><\/footer>/) || [])[1];
 const TABBAR = (src.match(/<nav class="tabbar"[\s\S]*?<\/nav>/) || [])[0];
+const SEARCH_JS = src.slice(src.indexOf('/*SEARCH*/'), src.indexOf('/*END SEARCH*/') + '/*END SEARCH*/'.length);
+const PTOKS_JS = (src.match(/const ptoks=.*;/) || [])[0];
+if (!SEARCH_JS.startsWith('/*SEARCH*/') || !PTOKS_JS) throw new Error('Could not find the search code in src/index.html');
 if (!CROSS || !TAGLINE || !FOOT_TEXT || !TABBAR) throw new Error('Could not find the masthead, tab bar or footer in src/index.html');
 
+const SEARCH = vm.runInNewContext(SEARCH_JS + '\n' + PTOKS_JS + '\n;({ptoks})', { JS, JF });
 // ---------- helpers (same rules as the page script) ----------
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toUTC = d => { const [y, m, dd] = d.split('-').map(Number); return Date.UTC(y, m - 1, dd); };
@@ -257,7 +261,7 @@ ${footer()}
 // list card, as in the app's parish directory, linking to the parish's own page
 const card = p => {
   const langs = langText(p);
-  const search = [p.n, p.h, p.a, p.b, JS[p.j], JF[p.j], p.sub || '', (p.l || []).join(' '), p.cal === 'old' ? 'old calendar' : 'new calendar'].join(' ').toLowerCase();
+  const search = SEARCH.ptoks({ ...p }).join(' ');
   return `<article class="pc" data-b="${esc(p.b)}" data-s="${esc(search)}"><div><h3><a href="${purl(p)}">${esc(p.n)}</a></h3>` +
     `<div class="meta"><span>${esc(JF[p.j])}${p.sub ? ', ' + esc(p.sub) : ''}</span>${p.cal === 'old' ? '<span class="oc">Old calendar</span>' : ''}</div>` +
     `<div class="meta"><span>${esc(p.h)}</span>${p.a ? `<span>${ext(mapUrl(p), esc(p.a))}</span>` : ''}${p.ph ? `<span><a href="tel:${tel(p.ph)}">${esc(p.ph)}</a></span>` : ''}</div>` +
@@ -300,7 +304,7 @@ for (const p of P) {
   const datedHTML = dated.length ? `<section id="upc"><h2>Coming up</h2><ul class="dated">${dated.map(({ d, items }) =>
     `<li data-date="${d}"><span class="dd">${esc(dateLabel(d))}</span><ul>${items.map(x => `<li><b>${tstr(x[0])}</b>${esc(x[2])}${x[3] ? `<span class="pre">${esc(x[3])}</span>` : ''}${x[4] ? `<span class="pre">In ${esc(x[4])}</span>` : ''}</li>`).join('')}</ul></li>`).join('')}</ul></section>` : '';
   const nearHTML = near.length ? `<section><h2>Nearby Orthodox churches</h2><ul class="near">${near.map(({ q, d }) =>
-    `<li><a href="${purl(q)}">${esc(q.n)}</a><span>${esc(JS[q.j])}, ${esc(q.h || q.b)}</span><span>${d < .05 ? 'Same address' : `${d.toFixed(1)} mi away`}</span></li>`).join('')}</ul></section>` : '';
+    `<li><a href="${purl(q)}">${esc(q.n)}</a><span>${esc(JS[q.j])}, ${esc(q.h || q.b)}</span>${q.a && q.a === p.a ? '<span>Same address</span>' : ''}</li>`).join('')}</ul></section>` : '';
   const addr = parseAddr(p.a);
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Orthodox NYC</a><span aria-hidden="true">/</span><a href="/${boroSlug(p.b)}/">${esc(boroLabel(p.b))}</a></nav>
 <h1>${esc(p.n)}</h1>
@@ -360,7 +364,7 @@ ${boroSections(g.ps)}`,
 {
   const pth = '/parishes/';
   const chips = ['All'].concat(BOROS).map(b => `<button type="button" class="chip" data-pb="${esc(b)}" aria-pressed="${b === 'All'}">${b === 'All' ? 'All boroughs' : esc(boroLabel(b))}</button>`).join('');
-  const script = "(()=>{const q=document.getElementById('q'),ch=document.getElementById('pchips'),cnt=document.getElementById('pcount'),none=document.getElementById('none');let b='All';const run=()=>{const t=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('#plist .pg').forEach(s=>{let k=0;s.querySelectorAll('.pc').forEach(c=>{const ok=(b==='All'||c.dataset.b===b)&&(!t||c.dataset.s.includes(t));c.hidden=!ok;if(ok)k++});s.hidden=!k;const sm=s.querySelector('h2 small');if(sm)sm.textContent=k;n+=k});cnt.textContent=n+' parish'+(n===1?'':'es');none.hidden=!!n};q.addEventListener('input',run);ch.addEventListener('click',e=>{const x=e.target.closest('[data-pb]');if(!x)return;b=x.dataset.pb;ch.querySelectorAll('[data-pb]').forEach(y=>y.setAttribute('aria-pressed',String(y===x)));run()});if(q.value)run()})();";
+  const script = '{' + SEARCH_JS + "\nconst q=document.getElementById('q'),ch=document.getElementById('pchips'),cnt=document.getElementById('pcount'),none=document.getElementById('none');let b='All';const run=()=>{const t=q.value.trim();let n=0;document.querySelectorAll('#plist .pg').forEach(s=>{let k=0;s.querySelectorAll('.pc').forEach(c=>{const ok=(b==='All'||c.dataset.b===b)&&(!t||qMatch(t,c.dataset.s.split(' ')));c.hidden=!ok;if(ok)k++});s.hidden=!k;const sm=s.querySelector('h2 small');if(sm)sm.textContent=k;n+=k});cnt.textContent=n+' parish'+(n===1?'':'es');none.hidden=!!n};q.addEventListener('input',run);ch.addEventListener('click',e=>{const x=e.target.closest('[data-pb]');if(!x)return;b=x.dataset.pb;ch.querySelectorAll('[data-pb]').forEach(y=>y.setAttribute('aria-pressed',String(y===x)));run()});if(q.value)run();}";
   pages.push({ path: pth, html: page({
     path: pth, current: 'parishes', title: 'All Orthodox churches in New York City | Orthodox NYC', ogTitle: 'Orthodox churches in New York City',
     desc: `All ${P.length} Orthodox churches in Manhattan, Brooklyn, Queens, the Bronx and Staten Island: Greek, Russian, OCA, Ukrainian, Romanian, Serbian, Antiochian and more, with service times and languages.`,

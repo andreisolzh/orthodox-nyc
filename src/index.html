@@ -89,6 +89,21 @@ button,select,input{font:inherit;color:inherit}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .sel{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
 select{min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);max-width:100%}
+.ms{position:relative}
+.ms>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:44px;max-width:300px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);cursor:pointer;font-size:16px;white-space:nowrap;user-select:none}
+.ms>summary::-webkit-details-marker{display:none}
+.ms>summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 2px 0 auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.65}
+.ms[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+.ms-l{overflow:hidden;text-overflow:ellipsis}
+.ms.on>summary{background:var(--bg);border-color:var(--ink);font-weight:600}
+.ms-pop{position:absolute;z-index:1200;top:calc(100% + 6px);left:0;width:max-content;min-width:250px;max-width:min(320px,calc(100vw - 32px));max-height:min(62vh,440px);overflow:auto;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+#lang .ms-pop{left:auto;right:0}
+.ms-opt{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer;font-size:16px}
+.ms-opt:hover{background:var(--soft)}
+.ms-opt input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--red)}
+.ms-foot{position:sticky;bottom:-6px;display:flex;justify-content:space-between;gap:8px;margin:6px -6px -6px;padding:10px;border-top:1px solid var(--line);background:var(--bg)}
+.ms-foot button{min-height:38px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.ms-foot .ms-done{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
 .count{margin:14px 0 0;color:var(--mut);font-size:15px}
 .sec h3{margin:30px 0 2px;font:700 14px/1.3 Cinzel,Georgia,serif;letter-spacing:.08em;color:var(--red)}
 .row{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--line)}
@@ -107,7 +122,7 @@ select{min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--li
 .np summary{cursor:pointer;font-weight:600}
 .np ul{list-style:none;margin:14px 0 2px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 24px}
 .np li span{display:block;font-size:14px;color:var(--mut)}
-@media(max-width:600px){.row{grid-template-columns:4.6em minmax(0,1fr);gap:4px 12px}.t{font-size:25px}.t small{display:block;margin:5px 0 0}.sel{margin-left:0;width:100%}.sel select{flex:1 1 140px}}
+@media(max-width:600px){.row{grid-template-columns:4.6em minmax(0,1fr);gap:4px 12px}.t{font-size:25px}.t small{display:block;margin:5px 0 0}.sel{margin-left:0;width:100%}.sel select,.sel .ms{flex:1 1 140px}.ms>summary{max-width:none}}
 </style>
 <main id="v-day" class="wrap">
 <div class="days" id="days"></div>
@@ -115,7 +130,7 @@ select{min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--li
 <p class="feast" id="feast" hidden></p>
 <div class="filters">
 <div class="chips" id="bchips" role="group" aria-label="Borough"></div>
-<div class="sel"><select id="jur" aria-label="Jurisdiction"></select><select id="lang" aria-label="Language"></select><select id="cal" aria-label="Calendar"></select></div>
+<div class="sel"><details class="ms" id="jur"><summary><span class="ms-l">All jurisdictions</span></summary><div class="ms-pop" role="group" aria-label="Jurisdictions"></div></details><details class="ms" id="lang"><summary><span class="ms-l">All languages</span></summary><div class="ms-pop" role="group" aria-label="Languages"></div></details><select id="cal" aria-label="Calendar"></select></div>
 </div>
 <div id="dayList">
 <p class="count" id="count"></p>
@@ -185,7 +200,7 @@ select{min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--li
 @media(max-width:700px){.pc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="v-parishes" class="wrap" hidden>
-<div class="ptools"><input type="search" id="q" placeholder="Search by name, neighborhood or jurisdiction" aria-label="Search parishes"><div class="chips" id="pchips" role="group" aria-label="Borough"></div></div>
+<div class="ptools"><input type="search" id="q" placeholder="Search by name, neighborhood, jurisdiction or language" aria-label="Search parishes"><div class="chips" id="pchips" role="group" aria-label="Borough"></div></div>
 <p class="pcount" id="pcount"></p>
 <div id="plist"></div>
 </main>
@@ -478,18 +493,30 @@ const svcFor=(p,d)=>{
  const w=dow(d),n=Math.ceil(dom(d)/7);
  return(p.u||[]).filter(u=>(Array.isArray(u[0])?u[0].includes(w):u[0]===w)&&(!u[5]||u[5].includes(n))).map(u=>({t:u[1],k:u[2],s:u[3],pre:u[4]||'',lg:null,wk:true}));
 };
-const st={date:nyNow().ymd,boro:'All',jur:'',lang:'',cal:'',q:'',pboro:'All'};
-try{const s=JSON.parse(localStorage.getItem('orthodox-nyc')||'{}');['boro','jur','lang','cal'].forEach(k=>{if(typeof s[k]==='string')st[k]=s[k]})}catch(e){}
+const st={date:nyNow().ymd,boro:'All',jur:[],lang:[],cal:'',q:'',pboro:'All'};
+try{const s=JSON.parse(localStorage.getItem('orthodox-nyc')||'{}');['boro','cal'].forEach(k=>{if(typeof s[k]==='string')st[k]=s[k]});['jur','lang'].forEach(k=>{const v=s[k];st[k]=Array.isArray(v)?v.filter(x=>typeof x==='string'):(typeof v==='string'&&v?[v]:[])})}catch(e){}
+st.jur=st.jur.filter(k=>JS[k]);st.lang=st.lang.filter(l=>LANGS.includes(l));
 const save=()=>{try{localStorage.setItem('orthodox-nyc',JSON.stringify({boro:st.boro,jur:st.jur,lang:st.lang,cal:st.cal}))}catch(e){}};
-const okP=p=>(st.boro==='All'||p.b===st.boro)&&(!st.jur||p.j===st.jur)&&(!st.cal||(p.cal==='old'?'old':'new')===st.cal);
-const okL=(p,s)=>!st.lang||((s&&s.lg)||p.l||[]).includes(st.lang);
+const okP=p=>(st.boro==='All'||p.b===st.boro)&&(!st.jur.length||st.jur.includes(p.j))&&(!st.cal||(p.cal==='old'?'old':'new')===st.cal);
+const langHit=ls=>!st.lang.length||(ls||[]).some(l=>st.lang.includes(l));
+const okL=(p,s)=>langHit((s&&s.lg)||p.l);
 const chipsHTML=(cur,attr)=>['All'].concat(BOROS).map(b=>`<button type="button" class="chip" data-${attr}="${esc(b)}" aria-pressed="${b===cur}">${b==='All'?'All boroughs':esc(b)}</button>`).join('');
 
+const MS={jur:{all:'All jurisdictions',many:'jurisdictions',name:k=>JS[k]},lang:{all:'All languages',many:'languages',name:l=>l}};
+function msLabel(id){
+ const c=MS[id],v=st[id],el=$(id);
+ el.querySelector('.ms-l').textContent=!v.length?c.all:v.length===1?c.name(v[0]):v.length===2?c.name(v[0])+' or '+c.name(v[1]):v.length+' '+c.many;
+ el.classList.toggle('on',v.length>0);
+}
+function msFill(id,opts){
+ $(id).querySelector('.ms-pop').innerHTML=opts.map(([v,l])=>`<label class="ms-opt"><input type="checkbox" value="${esc(v)}"${st[id].includes(v)?' checked':''}><span>${esc(l)}</span></label>`).join('')+'<div class="ms-foot"><button type="button" class="ms-clear">Show all</button><button type="button" class="ms-done">Done</button></div>';
+ msLabel(id);
+}
 function renderFilters(){
  $('bchips').innerHTML=chipsHTML(st.boro,'b');
  const js=Object.keys(JS).filter(k=>P.some(p=>p.j===k)).sort((a,b)=>JS[a].localeCompare(JS[b]));
- $('jur').innerHTML='<option value="">All jurisdictions</option>'+js.map(k=>`<option value="${k}"${k===st.jur?' selected':''}>${esc(JS[k])}</option>`).join('');
- $('lang').innerHTML='<option value="">All languages</option>'+LANGS.map(l=>`<option value="${esc(l)}"${l===st.lang?' selected':''}>${esc(l)}</option>`).join('');
+ msFill('jur',js.map(k=>[k,JS[k]]));
+ msFill('lang',LANGS.map(l=>[l,l]));
  $('cal').innerHTML='<option value="">All calendars</option>'+[['new','New calendar'],['old','Old calendar']].map(c=>`<option value="${c[0]}"${c[0]===st.cal?' selected':''}>${c[1]}</option>`).join('');
 }
 function renderDays(){
@@ -527,7 +554,7 @@ function renderDay(){
   if(past.length)h+=`<details class="earlier"><summary>Earlier today: ${past.length} service${past.length===1?'':'s'}</summary>${sect(past,true)}</details>`;
  }
  $('list').innerHTML=h;
- const np=P.filter(p=>okP(p)&&!hasTimes(p)&&(!st.lang||(p.l||[]).includes(st.lang)));
+ const np=P.filter(p=>okP(p)&&!hasTimes(p)&&langHit(p.l));
  $('np').hidden=!np.length;
  $('npSum').textContent=`${np.length} more ${np.length===1?'parish does':'parishes do'} not post service times online`;
  $('npList').innerHTML=np.map(p=>`<li><b>${nameLink(p)}</b><span>${esc(where(p))}</span><span>${p.ph?esc(p.ph):'No phone listed'}</span></li>`).join('');
@@ -545,10 +572,35 @@ function card(p){
  (p.u&&p.u.length?`<ul class="us">${usual(p)}</ul>`:`<p class="nt">Service times are not posted online.${p.ph?' Call ahead.':''}</p>`)+
  `<div class="lk">${p.s?ext(p.s,'Schedule'):''}${p.w?ext(p.w,'Website'):''}${pinLink(p)}</div></div></article>`;
 }
+/*SEARCH*/
+const SYN={st:'saint',sts:'saint',ss:'saint',saints:'saint',mt:'mount'};
+const STOP=new Set(['the','of','and','a','an','in','at','on','church','churches','cathedral','orthodox','parish','chapel']);
+const JKW={goa:'greek',ep:'greek',rocor:'russian',mp:'russian',acrod:'carpatho russian rusyn',uoc:'ukrainian',ant:'antiochian',ser:'serbian',rom:'romanian',bul:'bulgarian',oca:'american'};
+const normTxt=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['\u2019]s\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const toks=s=>normTxt(s).split(' ').filter(Boolean).map(w=>SYN[w]||w);
+const near=(a,b)=>{
+ if(b.startsWith(a)||(a.length>3&&b.length>3&&a.startsWith(b)))return true;
+ const k=a.length>7?2:a.length>4?1:0;
+ if(!k||Math.abs(a.length-b.length)>k)return false;
+ let p2=null,p1=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){
+  const c=[i];let lo=i;
+  for(let j=1;j<=b.length;j++){
+   let v=Math.min(p1[j]+1,c[j-1]+1,p1[j-1]+(a[i-1]===b[j-1]?0:1));
+   if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);
+   c.push(v);if(v<lo)lo=v;
+  }
+  if(lo>k)return false;p2=p1;p1=c;
+ }
+ return p1[b.length]<=k;
+};
+const qMatch=(q,tt)=>{let qt=toks(q);const core=qt.filter(w=>!STOP.has(w));if(core.length)qt=core;return!qt.length||qt.every(w=>tt.some(t=>near(w,t)))};
+/*END SEARCH*/
+const ptoks=p=>p._t||(p._t=toks([p.n,p.h,p.b,JS[p.j],JF[p.j],JKW[p.j]||'',p.sub||'',(p.l||[]).join(' '),p.cal==='old'?'old calendar':'new calendar'].join(' ')).concat(normTxt(p.a).split(' ').filter(Boolean)));
 function renderDir(){
  $('pchips').innerHTML=chipsHTML(st.pboro,'pb');
- const q=st.q.trim().toLowerCase();
- const list=P.filter(p=>(st.pboro==='All'||p.b===st.pboro)&&(!q||[p.n,p.h,p.a,p.b,JS[p.j],JF[p.j],p.sub||'',(p.l||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+ const q=st.q.trim();
+ const list=P.filter(p=>(st.pboro==='All'||p.b===st.pboro)&&(!q||qMatch(q,ptoks(p))));
  $('pcount').textContent=`${list.length} parish${list.length===1?'':'es'}`;
  $('plist').innerHTML=BOROS.map(b=>{const ps=list.filter(p=>p.b===b).sort((x,y)=>x.n.localeCompare(y.n));return ps.length?`<section class="pg"><h3>${esc(b)}<small>${ps.length}</small></h3>${ps.map(card).join('')}</section>`:''}).join('')||'<p class="empty">No parishes match that search.</p>';
 }
@@ -599,7 +651,7 @@ function renderMap(){
  const now=nyNow(),d=st.date,today=d===now.ymd;
  let up=0,done=0,none=0;
  marks.forEach(m=>{
-  const ps=m.g.ps.filter(p=>okP(p)&&(!st.lang||(p.l||[]).includes(st.lang)||svcFor(p,d).some(s=>okL(p,s))));
+  const ps=m.g.ps.filter(p=>okP(p)&&(langHit(p.l)||svcFor(p,d).some(s=>okL(p,s))));
   if(!ps.length){if(map.hasLayer(m))m.remove();return}
   if(!map.hasLayer(m))m.addTo(map);
   const ss=[];ps.forEach(p=>svcFor(p,d).forEach(s=>{if(okL(p,s))ss.push(s)}));
@@ -619,8 +671,8 @@ function renderMap(){
 const refresh=()=>{renderDay();if(!$('dayMap').hidden)renderMap()};
 const pinTo=id=>{
  const p=P.find(x=>x.id===id);if(!p)return false;
- if(!okP(p)){st.boro='All';st.jur='';st.cal=''}
- if(st.lang&&!(p.l||[]).includes(st.lang))st.lang='';
+ if(!okP(p)){st.boro='All';st.jur=[];st.cal=''}
+ if(!langHit(p.l))st.lang=[];
  save();renderFilters();renderDay();st.pin=p.id;return true;
 };
 const tabbar=$('tabbar'),mastEl=document.querySelector('.mast');
@@ -645,8 +697,17 @@ document.addEventListener('click',e=>{
 $('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;st.date=b.dataset.d;renderDays();refresh()});
 $('days').addEventListener('change',e=>{if(e.target.id==='pick'&&/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){st.date=e.target.value;renderDays();refresh()}});
 $('bchips').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;st.boro=b.dataset.b;save();$('bchips').innerHTML=chipsHTML(st.boro,'b');refresh()});
-$('jur').addEventListener('change',e=>{st.jur=e.target.value;save();refresh()});
-$('lang').addEventListener('change',e=>{st.lang=e.target.value;save();refresh()});
+['jur','lang'].forEach(id=>{
+ const d=$(id);
+ d.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;st[id]=[...d.querySelectorAll('input:checked')].map(i=>i.value);save();msLabel(id);refresh()});
+ d.addEventListener('click',e=>{
+  if(e.target.closest('.ms-clear')){st[id]=[];d.querySelectorAll('input').forEach(i=>{i.checked=false});save();msLabel(id);refresh()}
+  else if(e.target.closest('.ms-done')){d.open=false;d.querySelector('summary').focus()}
+ });
+ d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.ms[open]').forEach(o=>{if(o!==d)o.open=false})});
+});
+document.addEventListener('click',e=>{document.querySelectorAll('.ms[open]').forEach(o=>{if(!o.contains(e.target))o.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ms[open]').forEach(o=>{o.open=false;o.querySelector('summary').focus()})});
 $('cal').addEventListener('change',e=>{st.cal=e.target.value;save();refresh()});
 $('q').addEventListener('input',e=>{st.q=e.target.value;renderDir()});
 $('pchips').addEventListener('click',e=>{const b=e.target.closest('[data-pb]');if(!b)return;st.pboro=b.dataset.pb;renderDir()});
