@@ -35,12 +35,18 @@ button,select,input{font:inherit;color:inherit}
 <body>
 
 <style>
-.mast{background:var(--band);color:#fff}
-.mast .wrap{padding-top:clamp(22px,4vw,40px)}
+.mast{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(260px,30vw,520px);color:#fff;background:var(--band) url(/assets/banner-1600.jpg) center 75%/cover no-repeat;background-image:image-set(url(/assets/banner-1600.avif) type("image/avif"),url(/assets/banner-1600.webp) type("image/webp"),url(/assets/banner-1600.jpg) type("image/jpeg"))}
+@media (min-width:1700px),(min-width:1000px) and (min-resolution:1.5dppx){.mast{background-image:url(/assets/banner-2560.jpg);background-image:image-set(url(/assets/banner-2560.avif) type("image/avif"),url(/assets/banner-2560.webp) type("image/webp"),url(/assets/banner-2560.jpg) type("image/jpeg"))}}
+.mast::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(34,6,10,.9) 0%,rgba(34,6,10,.5) 36%,rgba(34,6,10,0) 70%),linear-gradient(90deg,rgba(34,6,10,.62) 0%,rgba(34,6,10,.2) 48%,rgba(34,6,10,0) 76%)}
+.mast.sub{min-height:clamp(210px,20vw,300px)}
+.mast .wrap{position:relative;width:100%;padding-top:24px}
+.mast h1,.mast p,.mast .bn{text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.mast .brand svg{filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.tabs a:not([aria-current=page]){text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .brand{display:flex;align-items:center;gap:14px}
 .brand svg{flex:none;width:24px;height:42px}
 .mast h1{margin:0;font:600 clamp(36px,6vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em}
-.mast p{margin:8px 0 20px;color:#f4dcdd;max-width:62ch}
+.mast p{margin:8px 0 20px;color:#f8e9ea;max-width:62ch}
 .tabs{display:flex;gap:6px}
 .tabs a{color:#fff;text-decoration:none;font-weight:500;padding:11px 18px;border-radius:12px 12px 0 0}
 .tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}

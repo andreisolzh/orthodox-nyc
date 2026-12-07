@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=0303f83b">
+<link rel="stylesheet" href="/assets/site.css?v=af31b4d5">
 </head>
 <body>
-<header class="mast"><div class="wrap">
+<header class="mast sub"><div class="wrap">
 <a class="brand" href="/"><svg viewBox="0 0 24 42" aria-hidden="true"><g fill="#d9b35f"><rect x="10.5" y="0" width="3" height="42"/><rect x="6" y="5" width="12" height="2.6"/><rect x="1" y="12" width="22" height="3"/></g><line x1="3.5" y1="28.5" x2="20.5" y2="34.5" stroke="#d9b35f" stroke-width="3"/></svg><span class="bn">Orthodox NYC</span></a>
 <p>Services at the Orthodox churches of the five boroughs, day by day.</p>
 <nav class="tabs" aria-label="Views"><a href="/" aria-current="false">Services</a><a href="/#map" aria-current="false">Map</a><a href="/parishes/" aria-current="page">Parishes</a></nav>
@@ -52,6 +52,7 @@
 <div><h2>Orthodox NYC</h2><ul><li><a href="/">Services by day</a></li><li><a href="/#map">Map</a></li><li><a href="/parishes/">All 71 parishes</a></li></ul></div>
 </nav>
 <p>Parishes of the canonical Orthodox jurisdictions in Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Times change around feasts, so tap Schedule on a listing to confirm with the parish.</p>
+<p class="credit">Banner: Sts. George and Demetrios Greek Orthodox Church, East Harlem. Photo by Yannis Malevitis.</p>
 </footer>
 <script>(()=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=k=>f.find(x=>x.type===k).value,t=g('year')+'-'+g('month')+'-'+g('day');document.querySelectorAll('[data-date]').forEach(e=>{if(e.dataset.date<t)e.remove();else if(e.dataset.date===t)e.querySelector('.dd').insertAdjacentHTML('beforeend','<span class="today">Today</span>')});const s=document.getElementById('upc');if(s&&!s.querySelector('[data-date]'))s.remove()})();</script>
 </body>

@@ -184,7 +184,9 @@ const CSS_FOOT = `
 .fnav ul{list-style:none;margin:0;padding:0}
 .fnav li{padding:2px 0}
 .fnav a{color:var(--mut);text-decoration:none}
-.fnav a:hover{color:var(--red);text-decoration:underline}`;
+.fnav a:hover{color:var(--red);text-decoration:underline}
+.foot .credit{margin-top:10px;font-size:13px}`;
+const PHOTO_CREDIT = 'Banner: Sts. George and Demetrios Greek Orthodox Church, East Harlem. Photo by Yannis Malevitis.';
 const CSS_ALL = CSS_SRC + '\n' + CSS_EXTRA + CSS_FOOT + '\n';
 const CSS_V = crypto.createHash('sha1').update(CSS_ALL).digest('hex').slice(0, 8);
 
@@ -210,7 +212,7 @@ const headTags = ({ url, title, desc, ogTitle, jsonld }) => `<title>${esc(title)
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">${jsonld ? '\n' + ld(jsonld) : ''}`;
 
-const masthead = current => `<header class="mast"><div class="wrap">
+const masthead = current => `<header class="mast sub"><div class="wrap">
 <a class="brand" href="/">${CROSS}<span class="bn">Orthodox NYC</span></a>
 <p>${TAGLINE}</p>
 <nav class="tabs" aria-label="Views"><a href="/" aria-current="false">Services</a><a href="/#map" aria-current="false">Map</a><a href="/parishes/" aria-current="${current === 'parishes' ? 'page' : 'false'}">Parishes</a></nav>
@@ -223,6 +225,7 @@ const footer = () => `<footer class="wrap foot">
 <div><h2>Orthodox NYC</h2><ul><li><a href="/">Services by day</a></li><li><a href="/#map">Map</a></li><li><a href="/parishes/">All ${P.length} parishes</a></li></ul></div>
 </nav>
 <p>${FOOT_TEXT}</p>
+<p class="credit">${PHOTO_CREDIT}</p>
 </footer>`;
 
 const page = ({ path: pth, title, desc, ogTitle, jsonld, current, body, script }) => `<!DOCTYPE html>
