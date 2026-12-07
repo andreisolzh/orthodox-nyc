@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Orthodox NYC","url":"https://orthodoxnyc.org/","description":"Today's Liturgies, Vespers and other services at the Orthodox churches of Manhattan, Brooklyn, Queens, the Bronx and Staten Island, with languages, a map and each parish's schedule.","inLanguage":"en"}</script>
 <style>
 .fnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 32px;margin:0 0 24px}
-.fnav h2{margin:0 0 6px;font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--ink)}
+.fnav h2{margin:0 0 8px;font:700 13px/1.4 Cinzel,Georgia,serif;letter-spacing:.08em;color:var(--ink)}
 .fnav ul{list-style:none;margin:0;padding:0}
 .fnav li{padding:2px 0}
 .fnav a{color:var(--mut);text-decoration:none}
@@ -34,20 +34,20 @@
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Libre+Franklin:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
 /* VOICE everyday and reverent: calm, exact, few hues
    IDEA the schedule of services pinned in a church narthex, for every parish in the city at once
    PICTURE the day's list itself, with large hanging times; a small gold three-bar cross on the masthead
    COLOUR white ground, cinnabar red masthead band, gold for the old calendar, warm greys
-   TYPE Spectral for title, dates and times; Inter for everything else
+   TYPE Cinzel for the name and the red rubrics; Cormorant Garamond for dates, times and headings; Libre Franklin for everything else
    LAYOUT red band with title and tabs; day strip; filters; hanging-time list. Phone: same order, one column */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141011);--ink:light-dark(#1d1716,#f1ebe8);--mut:light-dark(#6e625d,#ab9f9a);--line:light-dark(#ece5e1,#2e2526);--soft:light-dark(#f8f3f1,#1e1819);--red:light-dark(#8f1b25,#ec7a82);--band:light-dark(#7a1520,#3f0d13);--gold:light-dark(#8f6a1c,#d9b35f);--water:light-dark(#e3e9ec,#0e1416);--land:light-dark(#ffffff,#241c1d);--land2:light-dark(#f1ede9,#181314);--edge:light-dark(#d5cac4,#3d3233);--park:light-dark(#e3eedc,#1b291e);--pin:light-dark(#9d908a,#857974);--done:light-dark(#dba6aa,#6e3b41)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 a{color:var(--red);text-underline-offset:2px}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -63,40 +63,50 @@ button,select,input{font:inherit;color:inherit}
 <body>
 
 <style>
-.mast{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(260px,30vw,520px);color:#fff;background:var(--band) url(/assets/banner-1600.jpg) center 75%/cover no-repeat;background-image:image-set(url(/assets/banner-1600.avif) type("image/avif"),url(/assets/banner-1600.webp) type("image/webp"),url(/assets/banner-1600.jpg) type("image/jpeg"))}
+.mast{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(220px,26vw,440px);color:#fff;background:var(--band) url(/assets/banner-1600.jpg) center 75%/cover no-repeat;background-image:image-set(url(/assets/banner-1600.avif) type("image/avif"),url(/assets/banner-1600.webp) type("image/webp"),url(/assets/banner-1600.jpg) type("image/jpeg"))}
 @media (min-width:1700px),(min-width:1000px) and (min-resolution:1.5dppx){.mast{background-image:url(/assets/banner-2560.jpg);background-image:image-set(url(/assets/banner-2560.avif) type("image/avif"),url(/assets/banner-2560.webp) type("image/webp"),url(/assets/banner-2560.jpg) type("image/jpeg"))}}
-.mast::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(34,6,10,.9) 0%,rgba(34,6,10,.5) 36%,rgba(34,6,10,0) 70%),linear-gradient(90deg,rgba(34,6,10,.62) 0%,rgba(34,6,10,.2) 48%,rgba(34,6,10,0) 76%)}
-.mast.sub{min-height:clamp(210px,20vw,300px)}
-.mast .wrap{position:relative;width:100%;padding-top:24px}
-.mast h1,.mast p,.mast .bn{text-shadow:0 1px 14px rgba(0,0,0,.5)}
-.mast .brand svg{filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
-.tabs a:not([aria-current=page]){text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.brand{display:flex;align-items:center;gap:14px}
-.brand svg{flex:none;width:24px;height:42px}
-.mast h1{margin:0;font:600 clamp(36px,6vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em}
-.mast p{margin:8px 0 20px;color:#f8e9ea;max-width:62ch}
-.tabs{display:flex;gap:6px}
-.tabs a{color:#fff;text-decoration:none;font-weight:500;padding:11px 18px;border-radius:12px 12px 0 0}
-.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
-.tabs a:not([aria-current=page]):hover{background:rgba(255,255,255,.12)}
+.mast::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(122,21,32,.97) 0%,rgba(80,12,20,.5) 32%,rgba(34,6,10,0) 64%),linear-gradient(90deg,rgba(34,6,10,.6) 0%,rgba(34,6,10,.16) 50%,rgba(34,6,10,0) 76%);background:linear-gradient(0deg,var(--band) 0%,color-mix(in srgb,var(--band) 52%,transparent) 32%,transparent 64%),linear-gradient(90deg,rgba(34,6,10,.6) 0%,rgba(34,6,10,.16) 50%,rgba(34,6,10,0) 76%)}
+.mast.sub{min-height:clamp(180px,17vw,270px)}
+.mast .wrap{position:relative;width:100%;padding-top:24px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:16px;width:fit-content}
+.brand .cross{flex:none;width:36px;height:59px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.mast h1,.mast .bn{margin:0;font:700 clamp(28px,5.1vw,50px)/1.05 Cinzel,Georgia,serif;letter-spacing:.03em;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.mast p{margin:10px 0 0;color:#f8e9ea;max-width:62ch;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.tabbar{position:sticky;top:0;z-index:1100;background:var(--band);color:#fff;transition:box-shadow .2s}
+.tabbar.stuck{box-shadow:0 6px 18px rgba(0,0,0,.24)}
+.tabbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:14px}
+.tabs{display:flex;gap:10px}
+.tabs a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px 9px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.09);color:#fff;font-weight:600;font-size:16px;line-height:1;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.tabs a svg{width:19px;height:19px;flex:none}
+.tabs a:hover{background:rgba(255,255,255,.2);border-color:#fff}
+.tabs a[aria-current=page]{background:#fff;border-color:#fff;color:#7a1520;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.tabs a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mini{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 17px/1 Cinzel,Georgia,serif;letter-spacing:.04em;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.mini .cross{flex:none;width:17px;height:28px}
+.tabbar.stuck .mini{opacity:1;visibility:visible}
+@media(max-width:640px){.tabbar .wrap{padding-top:10px;padding-bottom:12px}.tabs{flex:1;gap:6px}.tabs a{flex:1;padding:9px 6px;font-size:15px;gap:6px}.mini{display:none}}
+@media(max-width:350px){.tabs a svg{display:none}}
 </style>
 <header class="mast"><div class="wrap">
-<div class="brand"><svg viewBox="0 0 24 42" aria-hidden="true"><g fill="#d9b35f"><rect x="10.5" y="0" width="3" height="42"/><rect x="6" y="5" width="12" height="2.6"/><rect x="1" y="12" width="22" height="3"/></g><line x1="3.5" y1="28.5" x2="20.5" y2="34.5" stroke="#d9b35f" stroke-width="3"/></svg><h1>Orthodox NYC</h1></div>
+<div class="brand"><svg class="cross" viewBox="0 0 56 92" aria-hidden="true"><defs><linearGradient id="cgA" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="50" y2="88"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".28" stop-color="#e3bd62"/><stop offset=".52" stop-color="#b98a35"/><stop offset=".72" stop-color="#ecd081"/><stop offset="1" stop-color="#9c7024"/></linearGradient></defs><g fill="#3a2405" stroke="#3a2405" stroke-width="2" stroke-linejoin="round"><rect x="25" y="9" width="6" height="74"/><rect x="17.5" y="15.5" width="21" height="5"/><rect x="7" y="28" width="42" height="6"/><polygon points="12.88,55.76 44.95,67.05 43.12,72.24 11.05,60.95"/><circle cx="28" cy="31" r="4.6"/><circle cx="50.60" cy="31.00" r="3.00"/><circle cx="48.00" cy="28.30" r="2.20"/><circle cx="48.00" cy="33.70" r="2.20"/><circle cx="5.40" cy="31.00" r="3.00"/><circle cx="8.00" cy="33.70" r="2.20"/><circle cx="8.00" cy="28.30" r="2.20"/><circle cx="28.00" cy="7.40" r="3.00"/><circle cx="25.30" cy="10.00" r="2.20"/><circle cx="30.70" cy="10.00" r="2.20"/><circle cx="28.00" cy="84.60" r="3.00"/><circle cx="30.70" cy="82.00" r="2.20"/><circle cx="25.30" cy="82.00" r="2.20"/><circle cx="39.78" cy="18.00" r="2.40"/><circle cx="37.70" cy="15.84" r="1.76"/><circle cx="37.70" cy="20.16" r="1.76"/><circle cx="16.22" cy="18.00" r="2.40"/><circle cx="18.30" cy="20.16" r="1.76"/><circle cx="18.30" cy="15.84" r="1.76"/><circle cx="45.36" cy="70.11" r="2.64"/><circle cx="43.99" cy="67.11" r="1.94"/><circle cx="42.42" cy="71.60" r="1.94"/><circle cx="10.64" cy="57.89" r="2.64"/><circle cx="12.01" cy="60.89" r="1.94"/><circle cx="13.58" cy="56.40" r="1.94"/></g><g fill="url(#cgA)"><rect x="25" y="9" width="6" height="74"/><rect x="17.5" y="15.5" width="21" height="5"/><rect x="7" y="28" width="42" height="6"/><polygon points="12.88,55.76 44.95,67.05 43.12,72.24 11.05,60.95"/><circle cx="28" cy="31" r="4.6"/><circle cx="50.60" cy="31.00" r="3.00"/><circle cx="48.00" cy="28.30" r="2.20"/><circle cx="48.00" cy="33.70" r="2.20"/><circle cx="5.40" cy="31.00" r="3.00"/><circle cx="8.00" cy="33.70" r="2.20"/><circle cx="8.00" cy="28.30" r="2.20"/><circle cx="28.00" cy="7.40" r="3.00"/><circle cx="25.30" cy="10.00" r="2.20"/><circle cx="30.70" cy="10.00" r="2.20"/><circle cx="28.00" cy="84.60" r="3.00"/><circle cx="30.70" cy="82.00" r="2.20"/><circle cx="25.30" cy="82.00" r="2.20"/><circle cx="39.78" cy="18.00" r="2.40"/><circle cx="37.70" cy="15.84" r="1.76"/><circle cx="37.70" cy="20.16" r="1.76"/><circle cx="16.22" cy="18.00" r="2.40"/><circle cx="18.30" cy="20.16" r="1.76"/><circle cx="18.30" cy="15.84" r="1.76"/><circle cx="45.36" cy="70.11" r="2.64"/><circle cx="43.99" cy="67.11" r="1.94"/><circle cx="42.42" cy="71.60" r="1.94"/><circle cx="10.64" cy="57.89" r="2.64"/><circle cx="12.01" cy="60.89" r="1.94"/><circle cx="13.58" cy="56.40" r="1.94"/></g><circle cx="28" cy="31" r="2.2" fill="#8f1b25" stroke="#f8e3a3" stroke-width=".7"/></svg><h1>Orthodox NYC</h1></div>
 <p>Services at the Orthodox churches of the five boroughs, day by day.</p>
-<nav class="tabs" aria-label="Views"><a href="#services" id="tab-s" aria-current="page">Services</a><a href="#map" id="tab-m" aria-current="false">Map</a><a href="/parishes/" id="tab-p" aria-current="false">Parishes</a></nav>
 </div></header>
+<nav class="tabbar" id="tabbar" aria-label="Views"><div class="wrap">
+<div class="tabs"><a href="#services" id="tab-s" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h.5M8 17.5h2M12 17.5h2"/></svg>Services</a><a href="#map" id="tab-m" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Map</a><a href="/parishes/" id="tab-p" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.2v2.6M10.8 3.4h2.4M12 5.2c-2.4 1.8-2.6 3.4-2 4.4h4c.6-1 .4-2.6-2-4.4zM10.3 9.6v2.2M13.7 9.6v2.2M5.5 21v-6.5l6.5-2.7 6.5 2.7V21M10.4 21v-3.4a1.6 1.6 0 0 1 3.2 0V21M3.8 21h16.4"/></svg>Parishes</a></div>
+<a class="mini" href="#services"><svg class="cross" viewBox="0 0 56 92" aria-hidden="true"><defs><linearGradient id="cgB" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="50" y2="88"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".28" stop-color="#e3bd62"/><stop offset=".52" stop-color="#b98a35"/><stop offset=".72" stop-color="#ecd081"/><stop offset="1" stop-color="#9c7024"/></linearGradient></defs><g fill="#3a2405" stroke="#3a2405" stroke-width="2" stroke-linejoin="round"><rect x="25" y="9" width="6" height="74"/><rect x="17.5" y="15.5" width="21" height="5"/><rect x="7" y="28" width="42" height="6"/><polygon points="12.88,55.76 44.95,67.05 43.12,72.24 11.05,60.95"/><circle cx="28" cy="31" r="4.6"/><circle cx="50.60" cy="31.00" r="3.00"/><circle cx="48.00" cy="28.30" r="2.20"/><circle cx="48.00" cy="33.70" r="2.20"/><circle cx="5.40" cy="31.00" r="3.00"/><circle cx="8.00" cy="33.70" r="2.20"/><circle cx="8.00" cy="28.30" r="2.20"/><circle cx="28.00" cy="7.40" r="3.00"/><circle cx="25.30" cy="10.00" r="2.20"/><circle cx="30.70" cy="10.00" r="2.20"/><circle cx="28.00" cy="84.60" r="3.00"/><circle cx="30.70" cy="82.00" r="2.20"/><circle cx="25.30" cy="82.00" r="2.20"/><circle cx="39.78" cy="18.00" r="2.40"/><circle cx="37.70" cy="15.84" r="1.76"/><circle cx="37.70" cy="20.16" r="1.76"/><circle cx="16.22" cy="18.00" r="2.40"/><circle cx="18.30" cy="20.16" r="1.76"/><circle cx="18.30" cy="15.84" r="1.76"/><circle cx="45.36" cy="70.11" r="2.64"/><circle cx="43.99" cy="67.11" r="1.94"/><circle cx="42.42" cy="71.60" r="1.94"/><circle cx="10.64" cy="57.89" r="2.64"/><circle cx="12.01" cy="60.89" r="1.94"/><circle cx="13.58" cy="56.40" r="1.94"/></g><g fill="url(#cgB)"><rect x="25" y="9" width="6" height="74"/><rect x="17.5" y="15.5" width="21" height="5"/><rect x="7" y="28" width="42" height="6"/><polygon points="12.88,55.76 44.95,67.05 43.12,72.24 11.05,60.95"/><circle cx="28" cy="31" r="4.6"/><circle cx="50.60" cy="31.00" r="3.00"/><circle cx="48.00" cy="28.30" r="2.20"/><circle cx="48.00" cy="33.70" r="2.20"/><circle cx="5.40" cy="31.00" r="3.00"/><circle cx="8.00" cy="33.70" r="2.20"/><circle cx="8.00" cy="28.30" r="2.20"/><circle cx="28.00" cy="7.40" r="3.00"/><circle cx="25.30" cy="10.00" r="2.20"/><circle cx="30.70" cy="10.00" r="2.20"/><circle cx="28.00" cy="84.60" r="3.00"/><circle cx="30.70" cy="82.00" r="2.20"/><circle cx="25.30" cy="82.00" r="2.20"/><circle cx="39.78" cy="18.00" r="2.40"/><circle cx="37.70" cy="15.84" r="1.76"/><circle cx="37.70" cy="20.16" r="1.76"/><circle cx="16.22" cy="18.00" r="2.40"/><circle cx="18.30" cy="20.16" r="1.76"/><circle cx="18.30" cy="15.84" r="1.76"/><circle cx="45.36" cy="70.11" r="2.64"/><circle cx="43.99" cy="67.11" r="1.94"/><circle cx="42.42" cy="71.60" r="1.94"/><circle cx="10.64" cy="57.89" r="2.64"/><circle cx="12.01" cy="60.89" r="1.94"/><circle cx="13.58" cy="56.40" r="1.94"/></g><circle cx="28" cy="31" r="2.2" fill="#8f1b25" stroke="#f8e3a3" stroke-width=".7"/></svg><span>Orthodox NYC</span></a>
+</div></nav>
 
 <style>
 .days{display:flex;gap:8px;overflow-x:auto;padding:20px 0 6px;scrollbar-width:thin}
 .day{flex:none;min-width:64px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:center;cursor:pointer;line-height:1.15}
 .day small{display:block;font-size:13px;color:var(--mut)}
-.day b{display:block;font:600 24px/1.2 Spectral,Georgia,serif}
+.day b{display:block;font:700 27px/1.15 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
 .day[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .day[aria-pressed=true] small{color:#fbe3e4}
 .pick{flex:none;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 12px;border:1px dashed var(--line);border-radius:14px;font-size:13px;color:var(--mut)}
 .pick input{border:0;background:transparent;font-size:16px;padding:0;color:var(--ink)}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:20px 0 6px}
-.head h2{margin:0;font:600 clamp(30px,4.4vw,42px)/1.08 Spectral,Georgia,serif;letter-spacing:-.015em}
+.head h2{margin:0;font:700 clamp(34px,4.8vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.005em}
 .today{font-size:14px;font-weight:600;color:var(--red)}
 .feast{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 0 16px;color:var(--mut);font-size:15px}
 .feast b{color:var(--ink);font-weight:600;margin-right:6px}
@@ -108,11 +118,11 @@ button,select,input{font:inherit;color:inherit}
 .sel{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
 select{min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);max-width:100%}
 .count{margin:14px 0 0;color:var(--mut);font-size:15px}
-.sec h3{margin:28px 0 0;font:600 15px/1.3 Inter,system-ui,sans-serif;color:var(--red)}
+.sec h3{margin:30px 0 2px;font:700 14px/1.3 Cinzel,Georgia,serif;letter-spacing:.08em;color:var(--red)}
 .row{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--line)}
 .sec h3+.row{border-top:0}
-.t{font:600 30px/1 Spectral,Georgia,serif;white-space:nowrap;padding-top:2px}
-.t small{font:500 13px/1 Inter,system-ui,sans-serif;color:var(--mut);margin-left:4px}
+.t{font:700 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap;padding-top:1px}
+.t small{font:600 12px/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:.04em;color:var(--mut);margin-left:4px}
 .svc{font-weight:600;font-size:17px;line-height:1.35}
 .pn{margin-top:2px}
 .pn a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -161,13 +171,13 @@ select{min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--li
 .dot.done{fill:var(--done);stroke:var(--bg)}
 .dot.sel{stroke:var(--ink);stroke-width:3}
 .blabel{width:0;height:0}
-.blabel span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 13px/1 Inter,system-ui,sans-serif;color:var(--mut)}
+.blabel span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 12px/1 Cinzel,Georgia,serif;letter-spacing:.1em;color:var(--mut)}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink);box-shadow:0 3px 16px rgba(0,0,0,.2)}
-.leaflet-popup-content{margin:14px 18px 14px 16px;font:15px/1.45 Inter,system-ui,sans-serif}
+.leaflet-popup-content{margin:14px 18px 14px 16px;font:15px/1.45 "Libre Franklin",system-ui,sans-serif}
 .leaflet-container a.leaflet-popup-close-button{color:var(--mut)}
-.leaflet-tooltip{background:var(--bg);color:var(--ink);border:1px solid var(--line);font:500 13px/1.35 Inter,system-ui,sans-serif;box-shadow:none}
+.leaflet-tooltip{background:var(--bg);color:var(--ink);border:1px solid var(--line);font:500 13px/1.35 "Libre Franklin",system-ui,sans-serif;box-shadow:none}
 .leaflet-bar a,.leaflet-bar a:hover{background:var(--bg);color:var(--ink);border-color:var(--line)}
-.pop h4{margin:0 0 3px;font:600 18px/1.25 Spectral,Georgia,serif}
+.pop h4{margin:0 0 3px;font:700 21px/1.2 "Cormorant Garamond",Georgia,serif}
 .pop h4 a{color:var(--ink);text-decoration:none}
 .pop .pm{font-size:13px;color:var(--mut)}
 .pop ul{list-style:none;margin:8px 0 0;padding:0}
@@ -189,11 +199,11 @@ select{min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--li
 .ptools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:22px 0 14px;border-bottom:1px solid var(--line)}
 .ptools input{flex:1 1 260px;min-height:44px;font-size:16px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .pcount{margin:14px 0 0;color:var(--mut);font-size:15px}
-.pg h3{margin:30px 0 2px;font:600 30px/1.1 Spectral,Georgia,serif;letter-spacing:-.01em}
-.pg h3 small{font:500 14px Inter,system-ui,sans-serif;color:var(--mut);margin-left:10px}
+.pg h3{margin:32px 0 2px;font:700 34px/1.1 "Cormorant Garamond",Georgia,serif}
+.pg h3 small{font:500 14px "Libre Franklin",system-ui,sans-serif;color:var(--mut);margin-left:10px}
 .pc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 32px;padding:18px 0;border-top:1px solid var(--line)}
 .pg h3+.pc{border-top:0}
-.pc h4{margin:0;font-size:18px;line-height:1.3}
+.pc h4{margin:0;font:700 22px/1.2 "Cormorant Garamond",Georgia,serif}
 .pc h4 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
 .pc h4 a:hover{border-color:var(--red)}
 .pc .meta a{color:var(--mut)}
@@ -650,6 +660,9 @@ const pinTo=id=>{
  if(st.lang&&!(p.l||[]).includes(st.lang))st.lang='';
  save();renderFilters();renderDay();st.pin=p.id;return true;
 };
+const tabbar=$('tabbar'),mastEl=document.querySelector('.mast');
+if(tabbar&&mastEl&&'IntersectionObserver' in window)new IntersectionObserver(es=>tabbar.classList.toggle('stuck',!es[0].isIntersecting),{rootMargin:'-1px 0px 0px 0px'}).observe(mastEl);
+document.querySelector('.mini').addEventListener('click',()=>{try{scrollTo({top:0,behavior:'smooth'})}catch(e){scrollTo(0,0)}});
 function route(){
  let h=location.hash;
  if(h.startsWith('#map/')){pinTo(decodeURIComponent(h.slice(5)));h='#map';try{history.replaceState(null,'','#map')}catch(e){}}
@@ -658,6 +671,7 @@ function route(){
  $('v-day').hidden=view==='p';$('v-parishes').hidden=view!=='p';
  $('dayList').hidden=view!=='s';$('dayMap').hidden=view!=='m';
  [['tab-s','s'],['tab-m','m'],['tab-p','p']].forEach(x=>$(x[0]).setAttribute('aria-current',x[1]===view?'page':'false'));
+ if(mastEl&&window.scrollY>mastEl.offsetHeight)window.scrollTo(0,mastEl.offsetHeight);
  if(view==='p')renderDir();
  if(view==='m'){renderMap();if(map)setTimeout(()=>map.invalidateSize(),60)}
 }

@@ -10,7 +10,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
+    "@fontsource/libre-franklin": "^5.3.1",
     "@fontsource/spectral": "^5.3.1"
   }
 }

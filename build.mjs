@@ -39,7 +39,8 @@ const CSS_SRC = [...src.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1].t
 const CROSS = (src.match(/<div class="brand">(<svg[\s\S]*?<\/svg>)/) || [])[1];
 const TAGLINE = (src.match(/<header class="mast">[\s\S]*?<p>([\s\S]*?)<\/p>/) || [])[1];
 const FOOT_TEXT = (src.match(/<footer class="wrap foot"><p>([\s\S]*?)<\/p><\/footer>/) || [])[1];
-if (!CROSS || !TAGLINE || !FOOT_TEXT) throw new Error('Could not find the masthead or footer in src/index.html');
+const TABBAR = (src.match(/<nav class="tabbar"[\s\S]*?<\/nav>/) || [])[0];
+if (!CROSS || !TAGLINE || !FOOT_TEXT || !TABBAR) throw new Error('Could not find the masthead, tab bar or footer in src/index.html');
 
 // ---------- helpers (same rules as the page script) ----------
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -142,14 +143,13 @@ const groupHref = g => g.ps.length > 1 ? `/${g.slug}/` : purl(g.ps[0]);
 // ---------- shared page pieces ----------
 const CSS_EXTRA = `
 [hidden]{display:none!important}
-.mast a.brand{color:#fff;text-decoration:none;width:fit-content}
-.mast .bn{font:600 clamp(36px,6vw,52px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em}
+.mast a.brand{color:#fff;text-decoration:none}
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 10px;margin:24px 0 0;font-size:14px;color:var(--mut)}
 .crumbs a{color:var(--mut)}
-.page h1{margin:14px 0 8px;font:600 clamp(32px,5vw,46px)/1.08 Spectral,Georgia,serif;letter-spacing:-.015em}
+.page h1{margin:14px 0 8px;font:700 clamp(36px,5.4vw,52px)/1.04 "Cormorant Garamond",Georgia,serif}
 .page>h1:first-child{margin-top:30px}
 .lede{margin:0 0 6px;max-width:70ch;color:var(--mut);font-size:17px}
-.page h2{margin:36px 0 10px;font:600 clamp(24px,3.2vw,28px)/1.15 Spectral,Georgia,serif;letter-spacing:-.01em}
+.page h2{margin:36px 0 10px;font:700 clamp(27px,3.4vw,32px)/1.12 "Cormorant Garamond",Georgia,serif}
 .page .meta.big{font-size:15px;margin-top:0}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 56px;align-items:start}
 .facts{margin-top:36px;padding:20px 22px;background:var(--soft);border-radius:16px}
@@ -170,17 +170,17 @@ const CSS_EXTRA = `
 .near a:hover{border-color:var(--red)}
 .near span{display:block;font-size:14px;color:var(--mut);margin-top:2px}
 .back{margin:36px 0 0}
-.pg>h2{margin:34px 0 2px;font:600 30px/1.1 Spectral,Georgia,serif;letter-spacing:-.01em}
-.pg>h2 small{font:500 14px Inter,system-ui,sans-serif;color:var(--mut);margin-left:10px;letter-spacing:0}
+.pg>h2{margin:34px 0 2px;font:700 34px/1.1 "Cormorant Garamond",Georgia,serif}
+.pg>h2 small{font:500 14px "Libre Franklin",system-ui,sans-serif;color:var(--mut);margin-left:10px;letter-spacing:0}
 .pg>h2+.pc{border-top:0}
-.pc h3{margin:0;font-size:18px;line-height:1.3;font-weight:600}
+.pc h3{margin:0;font:700 22px/1.2 "Cormorant Garamond",Georgia,serif}
 .pc h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
 .pc h3 a:hover{border-color:var(--red)}
 .page .ptools input{flex-basis:100%}
 @media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}.facts{margin-top:28px}}`;
 const CSS_FOOT = `
 .fnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 32px;margin:0 0 24px}
-.fnav h2{margin:0 0 6px;font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--ink)}
+.fnav h2{margin:0 0 8px;font:700 13px/1.4 Cinzel,Georgia,serif;letter-spacing:.08em;color:var(--ink)}
 .fnav ul{list-style:none;margin:0;padding:0}
 .fnav li{padding:2px 0}
 .fnav a{color:var(--mut);text-decoration:none}
@@ -190,7 +190,7 @@ const PHOTO_CREDIT = 'Banner: Sts. George and Demetrios Greek Orthodox Church, E
 const CSS_ALL = CSS_SRC + '\n' + CSS_EXTRA + CSS_FOOT + '\n';
 const CSS_V = crypto.createHash('sha1').update(CSS_ALL).digest('hex').slice(0, 8);
 
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap">';
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Libre+Franklin:wght@400;500;600;700&display=swap">';
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const headTags = ({ url, title, desc, ogTitle, jsonld }) => `<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -212,11 +212,17 @@ const headTags = ({ url, title, desc, ogTitle, jsonld }) => `<title>${esc(title)
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">${jsonld ? '\n' + ld(jsonld) : ''}`;
 
+const tabbarFor = current => TABBAR
+  .replace(/aria-current="(page|false)"/g, 'aria-current="false"')
+  .replace(/href="#services"/g, 'href="/"')
+  .replace('href="#map"', 'href="/#map"')
+  .replace('href="#parishes" id="tab-p" aria-current="false"', `href="/parishes/" id="tab-p" aria-current="${current === 'parishes' ? 'page' : 'false'}"`);
+const STUCK_SCRIPT = "(()=>{const t=document.getElementById('tabbar'),m=document.querySelector('.mast');if(t&&m&&'IntersectionObserver'in window)new IntersectionObserver(e=>t.classList.toggle('stuck',!e[0].isIntersecting),{rootMargin:'-1px 0px 0px 0px'}).observe(m)})();";
 const masthead = current => `<header class="mast sub"><div class="wrap">
 <a class="brand" href="/">${CROSS}<span class="bn">Orthodox NYC</span></a>
 <p>${TAGLINE}</p>
-<nav class="tabs" aria-label="Views"><a href="/" aria-current="false">Services</a><a href="/#map" aria-current="false">Map</a><a href="/parishes/" aria-current="${current === 'parishes' ? 'page' : 'false'}">Parishes</a></nav>
-</div></header>`;
+</div></header>
+${tabbarFor(current)}`;
 
 const footer = () => `<footer class="wrap foot">
 <nav class="fnav" aria-label="Browse parishes">
@@ -242,7 +248,8 @@ ${masthead(current)}
 <main class="wrap page">
 ${body}
 </main>
-${footer()}${script ? `\n<script>${script}</script>` : ''}
+${footer()}
+<script>${STUCK_SCRIPT}${script || ''}</script>
 </body>
 </html>
 `;
