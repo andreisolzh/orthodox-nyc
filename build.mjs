@@ -38,12 +38,13 @@ for (const p of P) {
 const CSS_SRC = [...src.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1].trim()).join('\n');
 const CROSS = (src.match(/<div class="brand">(<svg[\s\S]*?<\/svg>)/) || [])[1];
 const TAGLINE = (src.match(/<header class="mast">[\s\S]*?<p>([\s\S]*?)<\/p>/) || [])[1];
-const FOOT_TEXT = (src.match(/<footer class="wrap foot"><p>([\s\S]*?)<\/p><\/footer>/) || [])[1];
+const FOOT_TEXT = (src.match(/<footer class="wrap foot"><p>([\s\S]*?)<\/p>/) || [])[1];
+const PHOTO_CREDIT = (src.match(/<footer class="wrap foot">[\s\S]*?<p class="credit">([\s\S]*?)<\/p>/) || [])[1];
 const TABBAR = (src.match(/<nav class="tabbar"[\s\S]*?<\/nav>/) || [])[0];
 const SEARCH_JS = src.slice(src.indexOf('/*SEARCH*/'), src.indexOf('/*END SEARCH*/') + '/*END SEARCH*/'.length);
 const PTOKS_JS = (src.match(/const ptoks=.*;/) || [])[0];
 if (!SEARCH_JS.startsWith('/*SEARCH*/') || !PTOKS_JS) throw new Error('Could not find the search code in src/index.html');
-if (!CROSS || !TAGLINE || !FOOT_TEXT || !TABBAR) throw new Error('Could not find the masthead, tab bar or footer in src/index.html');
+if (!CROSS || !TAGLINE || !FOOT_TEXT || !PHOTO_CREDIT || !TABBAR) throw new Error('Could not find the masthead, tab bar or footer in src/index.html');
 
 const SEARCH = vm.runInNewContext(SEARCH_JS + '\n' + PTOKS_JS + '\n;({ptoks})', { JS, JF });
 // ---------- helpers (same rules as the page script) ----------
@@ -188,9 +189,7 @@ const CSS_FOOT = `
 .fnav ul{list-style:none;margin:0;padding:0}
 .fnav li{padding:2px 0}
 .fnav a{color:var(--mut);text-decoration:none}
-.fnav a:hover{color:var(--red);text-decoration:underline}
-.foot .credit{margin-top:10px;font-size:13px}`;
-const PHOTO_CREDIT = 'Banner: Sts. George and Demetrios Greek Orthodox Church, East Harlem. Photo by Yannis Malevitis.';
+.fnav a:hover{color:var(--red);text-decoration:underline}`;
 const CSS_ALL = CSS_SRC + '\n' + CSS_EXTRA + CSS_FOOT + '\n';
 const CSS_V = crypto.createHash('sha1').update(CSS_ALL).digest('hex').slice(0, 8);
 
