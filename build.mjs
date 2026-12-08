@@ -68,7 +68,7 @@ const dayWord = (d, wk) => {
     if (d.join() === '1,2,3,4,5') return 'Weekdays';
     return d.map(x => DAYS[x] + 's').join(', ');
   }
-  return (wk ? andList(wk.map(n => ['', '1st', '2nd', '3rd', '4th', '5th'][n])) + ' ' : '') + DAYS[d] + 's';
+  return wk ? andList(wk.map(n => ['', '1st', '2nd', '3rd', '4th', '5th'][n])) + ' ' + DAYS[d] + ' of the month' : DAYS[d] + 's';
 };
 const dkey = d => Array.isArray(d) ? Math.min(...d) + .5 : d;
 const usualSorted = p => (p.u || []).slice().sort((x, y) => dkey(x[0]) - dkey(y[0]) || mins(x[1]) - mins(y[1]));
@@ -267,7 +267,7 @@ const card = p => {
     `<div class="meta"><span>${esc(p.h)}</span>${p.a ? `<span>${ext(mapUrl(p), esc(p.a))}</span>` : ''}${p.ph ? `<span><a href="tel:${tel(p.ph)}">${esc(p.ph)}</a></span>` : ''}</div>` +
     (langs ? `<div class="meta"><span>${esc(langs)}</span></div>` : '') +
     (p.note ? `<p class="nt">${esc(p.note)}</p>` : '') + '</div><div>' +
-    (p.u && p.u.length ? `<ul class="us">${usualList(p)}</ul>` : `<p class="nt">${hasTimes(p) ? 'See the dates listed on its page.' : `Service times are not posted online.${p.ph ? ' Call ahead.' : ''}`}</p>`) +
+    (p.u && p.u.length ? `<ul class="us">${usualList(p)}</ul>` : `<p class="nt">${hasTimes(p) ? 'See the dates listed on its page.' : p.s ? 'See the parish’s own schedule for times.' : `Service times are not posted online.${p.ph ? ' Call ahead.' : ''}`}</p>`) +
     `<div class="lk">${p.s ? ext(p.s, 'Schedule') : ''}${p.w ? ext(p.w, 'Website') : ''}${LL[p.id] ? `<a href="/#map/${esc(p.id)}">On the map</a>` : ''}</div></div></article>`;
 };
 const boroSections = (ps, withCount = true) => BOROS.map(b => {
@@ -288,7 +288,7 @@ for (const p of P) {
   const sl = sundayLine(p);
   const desc = sl
     ? `${p.n} in ${where(p)} (${JF[p.j]}): ${sl}.${langs ? ` Services in ${langs}.` : ''} Upcoming services, address, phone and directions.`
-    : `${p.n} in ${where(p)} (${JF[p.j]}).${langs ? ` Services in ${langs}.` : ''} Address and phone. Service times are not posted online, so call the parish before you go.`;
+    : `${p.n} in ${where(p)} (${JF[p.j]}).${langs ? ` Services in ${langs}.` : ''} Address and phone. ${p.s ? 'Service times are in the parish’s own schedule.' : 'Service times are not posted online, so call the parish before you go.'}`;
   const near = ll ? P.filter(q => q !== p && LL[q.id]).map(q => ({ q, d: miles(ll, LL[q.id]) })).sort((x, y) => x.d - y.d).slice(0, 6) : [];
   const facts = [];
   if (p.a) facts.push(['Address', `${ext(mapUrl(p), esc(p.a))}`]);
@@ -300,7 +300,7 @@ for (const p of P) {
   const links = `${p.s ? ext(p.s, 'Parish schedule') : ''}${p.w ? ext(p.w, 'Website') : ''}${p.a ? ext(dirUrl(p), 'Directions') : ''}${ll ? `<a href="/#map/${esc(p.id)}">On the map</a>` : ''}`;
   const usualHTML = p.u && p.u.length
     ? `<section><h2>Usual services</h2><ul class="us">${usualList(p)}</ul><p class="nt">Times change around feasts${p.s || p.w ? ', so check the parish schedule before you go' : ''}.</p></section>`
-    : dated.length ? '' : `<section><h2>Services</h2><p>Service times are not posted online.${p.ph ? ` Call the parish at <a href="tel:${tel(p.ph)}">${esc(p.ph)}</a> to ask.` : ''}</p></section>`;
+    : dated.length ? '' : `<section><h2>Services</h2><p>${p.s ? `Service times are posted in the parish’s ${ext(p.s, 'own schedule')}.` : `Service times are not posted online.${p.ph ? ` Call the parish at <a href="tel:${tel(p.ph)}">${esc(p.ph)}</a> to ask.` : ''}`}</p></section>`;
   const datedHTML = dated.length ? `<section id="upc"><h2>Coming up</h2><ul class="dated">${dated.map(({ d, items }) =>
     `<li data-date="${d}"><span class="dd">${esc(dateLabel(d))}</span><ul>${items.map(x => `<li><b>${tstr(x[0])}</b>${esc(x[2])}${x[3] ? `<span class="pre">${esc(x[3])}</span>` : ''}${x[4] ? `<span class="pre">In ${esc(x[4])}</span>` : ''}</li>`).join('')}</ul></li>`).join('')}</ul></section>` : '';
   const nearHTML = near.length ? `<section><h2>Nearby Orthodox churches</h2><ul class="near">${near.map(({ q, d }) =>

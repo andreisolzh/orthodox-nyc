@@ -215,15 +215,18 @@ const CV=['2026-12-06','2026-12-13'];
 const LIT='lit',VES='ves',OTH='oth';
 const P=[
 {id:'sava',n:'St. Sava Serbian Orthodox Cathedral',j:'ser',cal:'old',b:'Manhattan',h:'Flatiron',a:'15 W 25th St, New York, NY 10010',w:'https://stsavanyc.org/',s:'https://stsavanyc.org/the-schedule-of-upcoming-services-for-december-2/',ph:'212-242-9240',l:['Serbian'],
- u:[[0,'09:00',LIT,'Divine Liturgy']],cv:CV,dt:{'2026-12-06':[['09:00',LIT,'Divine Liturgy']],'2026-12-13':[['09:00',LIT,'Divine Liturgy']]}},
+ u:[[0,'09:00',LIT,'Divine Liturgy']],cv:['2026-12-06','2026-12-31'],dt:{'2026-12-06':[['09:00',LIT,'Divine Liturgy']],'2026-12-13':[['09:00',LIT,'Divine Liturgy']],'2026-12-18':[['17:00',VES,'Vigil for St. Nicholas']],'2026-12-19':[['09:00',LIT,'Divine Liturgy for St. Nicholas']],'2026-12-20':[['09:00',LIT,'Divine Liturgy']],'2026-12-27':[['09:00',LIT,'Divine Liturgy']]}},
 {id:'eleftherios',n:'St. Eleftherios Greek Orthodox Church',j:'goa',b:'Manhattan',h:'Chelsea',a:'359 W 24th St, New York, NY 10011',w:'https://steleftherios.ny.goarch.org/',s:'https://steleftherios.ny.goarch.org/church_services_and_texts.html',ph:'212-924-3919',l:['Greek','English'],
- u:[[0,'09:00',LIT,'Orthros and Divine Liturgy']],cv:CV,dt:{'2026-12-06':[['09:00',LIT,'Orthros and Divine Liturgy']],'2026-12-13':[['09:00',LIT,'Orthros and Divine Liturgy']]}},
+ u:[[0,'09:00',LIT,'Orthros and Divine Liturgy']],cv:['2026-12-06','2026-12-31'],dt:{'2026-12-06':[['09:00',LIT,'Orthros and Divine Liturgy']],'2026-12-13':[['09:00',LIT,'Orthros and Divine Liturgy']],'2026-12-14':[['19:00',VES,'Great Vespers for St. Eleftherios']],'2026-12-15':[['09:00',LIT,'Orthros and Divine Liturgy, patronal feast of St. Eleftherios']],'2026-12-20':[['09:00',LIT,'Orthros and Divine Liturgy']],'2026-12-24':[['18:30',LIT,'Orthros and Divine Liturgy of the Nativity of Christ']],'2026-12-27':[['09:00',LIT,'Orthros and Divine Liturgy']]}},
 {id:'stjohn17',n:'St. John the Baptist Greek Orthodox Church',j:'goa',b:'Manhattan',h:'Gramercy',a:'143 E 17th St, New York, NY 10003',w:'https://www.stjohn.ny.goarch.org/',s:'https://www.stjohn.ny.goarch.org/worship',ph:'212-473-0648',l:['Greek','English'],
  u:[[0,'10:00',LIT,'Divine Liturgy','Orthros at 9:00 AM']]},
 {id:'george54',n:'St. George Greek Orthodox Church',j:'goa',b:'Manhattan',h:'Midtown West',a:'307 W 54th St, New York, NY 10019',w:'https://saintgeorgenyc.org/',s:'https://saintgeorgenyc.org/schedule/',ph:'212-265-7808',l:['English','Greek'],
  u:[[0,'10:30',LIT,'Divine Liturgy','Orthros at 9:15 AM']],cv:CV,dt:{'2026-12-06':[['10:30',LIT,'Divine Liturgy','Orthros at 9:15 AM']],'2026-12-13':[['10:30',LIT,'Divine Liturgy','Orthros at 9:15 AM']]}},
-{id:'allsaints',n:'All Saints Ukrainian Orthodox Church',j:'uoc',b:'Manhattan',h:'East Village',a:'206 E 11th St, New York, NY 10003',ph:'914-208-5197',l:['Ukrainian']},
-{id:'bulgarian',n:'Sts. Cyril and Methodius Bulgarian Orthodox Cathedral',j:'bul',b:'Manhattan',h:'Hell’s Kitchen',a:'552 W 50th St, New York, NY 10019',ph:'212-489-3940',l:['Bulgarian']},
+{id:'allsaints',n:'All Saints Ukrainian Orthodox Church',j:'uoc',b:'Manhattan',h:'East Village',a:'206 E 11th St, New York, NY 10003',w:'https://www.allsaintschurchny.org/',s:'https://www.allsaintschurchny.org/services',ph:'914-208-5197',l:['Ukrainian'],
+ u:[[0,'10:00',LIT,'Divine Liturgy']],
+ cv:['2026-12-06','2026-12-31'],dt:{'2026-12-06':[['10:00',LIT,'Divine Liturgy for St. Nicholas']],'2026-12-13':[['10:00',LIT,'Divine Liturgy']],'2026-12-20':[['10:00',LIT,'Divine Liturgy']],'2026-12-24':[['17:00',VES,'Great Vespers for Christmas Eve']],'2026-12-25':[['10:00',LIT,'Divine Liturgy of the Nativity of Christ']],'2026-12-26':[['10:00',LIT,'Divine Liturgy, Synaxis of the Theotokos']],'2026-12-27':[['10:00',LIT,'Divine Liturgy']]}},
+{id:'bulgarian',n:'Sts. Cyril and Methodius Bulgarian Orthodox Cathedral',j:'bul',b:'Manhattan',h:'Hell’s Kitchen',a:'552 W 50th St, New York, NY 10019',s:'https://www.facebook.com/p/Bulgarian-Orthodox-Cathedral-NYC-100067223340264/',ph:'212-489-3940',l:['Bulgarian'],
+ u:[[0,'09:00',LIT,'Divine Liturgy']]},
 {id:'nicholas10',n:'St. Nicholas of Myra Orthodox Church',j:'acrod',cal:'old',b:'Manhattan',h:'East Village',a:'288 E 10th St, New York, NY 10009',w:'https://www.stnicholaschurchnyc.org/',s:'https://www.stnicholaschurchnyc.org/calendar.html',ph:'212-254-6685',l:['English','Church Slavonic'],
  u:[[0,'09:30',LIT,'Divine Liturgy'],[3,'18:30',VES,'Vespers, with a meal and Scripture study'],[6,'18:00',VES,'Great Vespers']],
  cv:CV,dt:{'2026-12-06':[['09:30',LIT,'Divine Liturgy']],'2026-12-09':[['18:30',VES,'Vespers, with a meal and Scripture study']],'2026-12-12':[['18:00',VES,'Great Vespers']],'2026-12-13':[['09:30',LIT,'Divine Liturgy']]}},
@@ -239,12 +242,12 @@ const P=[
 {id:'barbara',n:'St. Barbara Greek Orthodox Church',j:'goa',b:'Manhattan',h:'Chinatown',a:'27 Forsyth St, New York, NY 10002',w:'https://www.stbarbaragoc.com/',s:'https://www.stbarbaragoc.com/about-us/worship',ph:'212-226-0499',l:['Greek','English'],
  u:[[0,'10:15',LIT,'Divine Liturgy','Orthros at 9:00 AM']]},
 {id:'volodymyr',n:'St. Volodymyr Ukrainian Orthodox Cathedral',j:'uoc',b:'Manhattan',h:'Upper West Side',a:'160 W 82nd St, New York, NY 10024',w:'https://stvuoc.org/',s:'https://stvuoc.org/wp-content/uploads/2026/11/2026-12-ENG-December-Liturgy-Schedule.pdf',ph:'212-873-8550',l:['Ukrainian'],
- u:[[0,'10:30',LIT,'Divine Liturgy']],cv:CV,dt:{'2026-12-06':[['10:30',LIT,'Divine Liturgy for St. Nicholas']],'2026-12-13':[['10:30',LIT,'Divine Liturgy']]}},
+ u:[[0,'10:30',LIT,'Divine Liturgy']],cv:['2026-12-06','2026-12-31'],dt:{'2026-12-06':[['10:30',LIT,'Divine Liturgy for St. Nicholas']],'2026-12-13':[['10:30',LIT,'Divine Liturgy']],'2026-12-20':[['10:30',LIT,'Divine Liturgy, Sunday before Christmas']],'2026-12-24':[['10:00',LIT,'Divine Liturgy, Christmas Eve'],['13:30',VES,'Vespers']],'2026-12-25':[['10:00',LIT,'Divine Liturgy of the Nativity of Christ']],'2026-12-26':[['10:00',LIT,'Divine Liturgy, Feast of the Blessed Virgin Mary']],'2026-12-27':[['10:30',LIT,'Divine Liturgy and Commemoration of Souls']]}},
 {id:'transfig',n:'Cathedral of the Holy Transfiguration of Our Lord',j:'oca',b:'Brooklyn',h:'Williamsburg',a:'228 N 12th St, Brooklyn, NY 11211',w:'https://www.roct.org/',s:'https://www.roct.org/services',ph:'718-387-1064',l:['English','Church Slavonic'],note:'The Mother of God of Minsk Mission worships here while its own church is renovated.',
  u:[[6,'18:00',VES,'Vespers'],[0,'09:00',LIT,'Divine Liturgy','Confession at 8:30 AM']]},
 {id:'dumitru',n:'St. Dumitru Romanian Orthodox Church',j:'oca',sub:'Romanian Episcopate',b:'Manhattan',h:'Upper West Side',a:'50 W 89th St, New York, NY 10024',w:'https://www.stdumitrunyc.org/',s:'https://www.stdumitrunyc.org/program-liturgic/',ph:'212-874-4490',l:['Romanian'],
  u:[[0,'10:00',LIT,'Divine Liturgy','Matins at 9:00 AM'],[3,'19:00',VES,'Vespers'],[6,'18:00',VES,'Vespers']],
- cv:CV,dt:{'2026-12-06':[['10:00',LIT,'Divine Liturgy for St. Nicholas','Matins at 9:00 AM']],'2026-12-09':[['19:00',VES,'Vespers']],'2026-12-12':[['17:00',OTH,'Holy Unction']],'2026-12-13':[['10:00',LIT,'Divine Liturgy','Matins at 9:00 AM']]}},
+ cv:['2026-12-06','2026-12-31'],dt:{'2026-12-06':[['10:00',LIT,'Divine Liturgy for St. Nicholas','Matins at 9:00 AM']],'2026-12-09':[['19:00',VES,'Vespers']],'2026-12-12':[['17:00',OTH,'Holy Unction']],'2026-12-13':[['10:00',LIT,'Divine Liturgy','Matins at 9:00 AM']],'2026-12-16':[['19:00',VES,'Vespers']],'2026-12-19':[['18:00',VES,'Vespers']],'2026-12-20':[['10:00',LIT,'Divine Liturgy','Matins at 9:00 AM']],'2026-12-23':[['19:00',VES,'Vespers']],'2026-12-24':[['19:00',VES,'Vespers with Litia for the Nativity of Christ']],'2026-12-25':[['10:00',LIT,'Divine Liturgy of the Nativity of Christ','Matins at 9:00 AM']],'2026-12-26':[['10:00',LIT,'Divine Liturgy, Synaxis of the Theotokos','Matins at 9:00 AM'],['18:00',VES,'Vespers with Litia']],'2026-12-27':[['10:00',LIT,'Divine Liturgy','Matins at 9:00 AM']],'2026-12-31':[['19:00',VES,'Vespers with Litia']]}},
 {id:'trinitywburg',n:'Holy Trinity Ukrainian Orthodox Church',j:'uoc',b:'Brooklyn',h:'Williamsburg',a:'185 S 5th St, Brooklyn, NY 11211',ph:'718-388-4723',l:['Ukrainian']},
 {id:'sergius',n:'St. Sergius of Radonezh Church at the Synod',j:'rocor',cal:'old',b:'Manhattan',h:'Carnegie Hill',a:'75 E 93rd St, New York, NY 10128',w:'https://stsergius.net/',s:'https://stsergius.net/wp-content/uploads/2026/11/26-12-dec-schedule.pdf',ph:'347-855-6043',l:['English'],ln:'English-language mission',note:'Ground-floor chapel of the Synodal Cathedral. For the patronal feast on December 9 and 10 the mission joins the cathedral services upstairs.',
  u:[[6,'17:00',VES,'All-Night Vigil'],[0,'09:00',LIT,'Divine Liturgy']],cv:CV,dt:{'2026-12-06':[['09:00',LIT,'Divine Liturgy']],'2026-12-12':[['17:00',VES,'All-Night Vigil']],'2026-12-13':[['09:00',LIT,'Divine Liturgy']]}},
@@ -268,31 +271,32 @@ const P=[
  u:[[0,'13:00',LIT,'Divine Liturgy']]},
 {id:'demetriosastoria',n:'St. Demetrios Cathedral',j:'goa',b:'Queens',h:'Astoria',a:'30-11 30th Dr, Astoria, NY 11102',w:'https://saintdemetriosastoria.com/',s:'https://saintdemetriosastoria.com/calendar/',ph:'718-728-1718',l:['Greek','English'],
  u:[[0,'08:00',LIT,'Orthros and Divine Liturgy'],[3,'18:00',OTH,'Paraklesis']]},
-{id:'nicholasgeorgero',n:'St. Nicholas and St. George Romanian Orthodox Church',j:'rom',b:'Queens',h:'Sunnyside',a:'45-03 48th Ave, Woodside, NY 11377',w:'https://www.stnicholasromanianchurch.com/',ph:'718-784-4453',l:['Romanian']},
+{id:'nicholasgeorgero',n:'St. Nicholas and St. George Romanian Orthodox Church',j:'rom',b:'Queens',h:'Sunnyside',a:'45-03 48th Ave, Woodside, NY 11377',w:'https://www.stnicholasromanianchurch.com/',s:'https://www.stnicholasromanianchurch.com/buletin-parohial',ph:'718-784-4453',l:['Romanian'],note:'Posts each week’s service times in its Sunday bulletin.'},
 {id:'gerasimos',n:'St. Gerasimos Greek Orthodox Church',j:'goa',b:'Manhattan',h:'Upper West Side',a:'153 W 105th St, New York, NY 10025',w:'https://www.stgnyc.org/',s:'https://www.stgnyc.org/news/calendar',ph:'212-749-0017',l:['Greek','English'],
  u:[[0,'10:00',LIT,'Divine Liturgy','Orthros at 9:00 AM']]},
-{id:'georgedemetrios',n:'St. George and St. Demetrios Greek Orthodox Church',j:'goa',b:'Manhattan',h:'East Harlem',a:'140 E 103rd St, New York, NY 10029',w:'https://stgeorge-stdemetrios.ny.goarch.org/',s:'https://stgeorge-stdemetrios.ny.goarch.org/schedule-of-service/',ph:'212-722-6750',l:['Greek','English'],
- u:[[0,'10:00',LIT,'Divine Liturgy','Orthros at 8:45 AM']]},
+{id:'georgedemetrios',n:'St. George and St. Demetrios Greek Orthodox Church',j:'goa',b:'Manhattan',h:'East Harlem',a:'140 E 103rd St, New York, NY 10029',w:'https://stgeorge-stdemetrios.ny.goarch.org/',s:'https://stgeorge-stdemetrios.ny.goarch.org/',ph:'212-722-6750',l:['Greek','English'],
+ u:[[0,'10:00',LIT,'Divine Liturgy','Orthros at 8:30 AM']]},
 {id:'marymagdalen',n:'St. Mary Magdalen Orthodox Church',j:'oca',b:'Manhattan',h:'Upper West Side',a:'70 W 107th St, New York, NY 10025',w:'https://saintmarymagdalen.nyc/',s:'https://saintmarymagdalen.nyc/schedule/',ph:'646-846-1020',l:['English'],
  u:[[0,'10:00',LIT,'Divine Liturgy','Hours at 9:40 AM'],[6,'17:00',VES,'Great Vespers',null,[1,3]]],
- cv:CV,dt:{'2026-12-06':[['10:00',LIT,'Divine Liturgy','Akathist to St. Nicholas at 9:40 AM']],'2026-12-12':[['17:00',VES,'Great Vespers with Litya, Archbishop Michael presiding']],'2026-12-13':[['10:00',LIT,'Hierarchal Divine Liturgy, Archbishop Michael presiding','Akathist to St. Lucy and the Hours at 9:40 AM']]}},
-{id:'trinityastoria',n:'Holy Trinity Russian Orthodox Church',j:'rocor',cal:'old',b:'Queens',h:'Astoria',a:'25-36 37th St, Astoria, NY 11103',l:['Church Slavonic']},
-{id:'constantinecathedral',n:'Sts. Constantine and Helen Greek Orthodox Cathedral',j:'goa',b:'Brooklyn',h:'Downtown Brooklyn',a:'64 Schermerhorn St, Brooklyn, NY 11201',w:'https://www.stconstantinecathedral.org/',s:'https://www.stconstantinecathedral.org/parish-life/events/',ph:'718-624-0595',l:['Greek','English'],
- u:[[0,'09:30',LIT,'Divine Liturgy']]},
+ cv:['2026-12-06','2026-12-31'],dt:{'2026-12-06':[['10:00',LIT,'Divine Liturgy','Akathist to St. Nicholas at 9:40 AM']],'2026-12-12':[['17:00',VES,'Great Vespers with Litya, Archbishop Michael presiding']],'2026-12-13':[['10:00',LIT,'Hierarchal Divine Liturgy, Archbishop Michael presiding','Akathist to St. Lucy and the Hours at 9:40 AM']],'2026-12-20':[['10:00',LIT,'Divine Liturgy']],'2026-12-24':[['10:00',LIT,'Vesperal Divine Liturgy of St. Basil the Great'],['18:30',VES,'Vigil for the Nativity of the Lord']],'2026-12-25':[['10:00',LIT,'Divine Liturgy of the Nativity of Christ','Hours at 9:40 AM']],'2026-12-27':[['10:00',LIT,'Divine Liturgy','Hours at 9:40 AM']]}},
+{id:'trinityastoria',n:'Holy Trinity Russian Orthodox Church',j:'rocor',cal:'old',b:'Queens',h:'Astoria',a:'25-36 37th St, Astoria, NY 11103',w:'https://www.astoriaholytrinity.org/wp/',s:'https://www.astoriaholytrinity.org/wp/calendar/',ph:'718-726-7870',l:['Church Slavonic'],
+ u:[[6,'17:00',VES,'All-Night Vigil'],[0,'09:30',LIT,'Hours and Divine Liturgy']]},
+{id:'constantinecathedral',n:'Sts. Constantine and Helen Greek Orthodox Cathedral',j:'goa',b:'Brooklyn',h:'Downtown Brooklyn',a:'64 Schermerhorn St, Brooklyn, NY 11201',w:'https://www.stconstantinecathedral.org/',s:'https://www.stconstantinecathedral.org/',ph:'718-624-0595',l:['Greek','English'],
+ u:[[0,'09:30',LIT,'Divine Liturgy','Orthros at 8:15 AM']]},
 {id:'anastasia',n:'Chapel of St. Anastasia of Serbia',j:'rocor',cal:'old',b:'Queens',h:'Astoria',a:'25-23 42nd St, Astoria, NY 11103',ph:'808-312-7538',l:[]},
 {id:'nicholasant',n:'St. Nicholas Antiochian Orthodox Cathedral',j:'ant',b:'Brooklyn',h:'Boerum Hill',a:'355 State St, Brooklyn, NY 11217',w:'https://www.stnicholascathedral.org/',s:'https://www.stnicholascathedral.org/schedule.html',ph:'718-855-6225',l:['English'],ln:'Mostly English',
  u:[[0,'10:30',LIT,'Divine Liturgy','Orthros at 9:20 AM'],[1,'18:00',VES,'Vespers, then a catechism class']],
  cv:CV,dt:{'2026-12-06':[['10:30',LIT,'Divine Liturgy for St. Nicholas, with a concert after','Orthros at 9:20 AM']],'2026-12-07':[['18:00',VES,'Vespers, then a catechism class']],'2026-12-13':[['10:30',LIT,'Divine Liturgy','Orthros at 9:20 AM']]}},
 {id:'catherinegeorge',n:'Sts. Catherine and George Greek Orthodox Church',j:'goa',b:'Queens',h:'Astoria',a:'22-30 33rd St, Astoria, NY 11105',w:'https://saintdemetriosastoria.com/',ph:'718-728-1718',l:['Greek','English']},
-{id:'constantinejh',n:'Sts. Constantine and Helen Greek Orthodox Church',j:'goa',b:'Queens',h:'Jackson Heights',a:'37-57 72nd St, Jackson Heights, NY 11372',w:'https://www.stsconstantinehelen.ny.goarch.org/',s:'https://www.stsconstantinehelen.ny.goarch.org/about/welcome',ph:'718-639-0611',l:['Greek','English'],
+{id:'constantinejh',n:'Sts. Constantine and Helen Greek Orthodox Church',j:'goa',b:'Queens',h:'Jackson Heights',a:'37-57 72nd St, Jackson Heights, NY 11372',w:'https://www.stsconstantinehelen.ny.goarch.org/',s:'https://www.stsconstantinehelen.ny.goarch.org/',ph:'718-639-0611',l:['Greek','English'],
  u:[[0,'09:00',LIT,'Orthros and Divine Liturgy']]},
 {id:'chrysostom',n:'St. John Chrysostom Orthodox Church',j:'oca',b:'Queens',h:'Woodside',a:'70-29 45th Ave, Woodside, NY 11377',w:'https://www.stjohnwoodside.org/',s:'https://www.stjohnwoodside.org/p/schedule.html',l:['English'],ln:'English, with some services in Spanish',
- u:[[6,'17:00',VES,'Vespers'],[0,'10:00',LIT,'Divine Liturgy']],
- cv:CV,dt:{'2026-12-06':[['10:00',LIT,'Divine Liturgy']],'2026-12-12':[['10:00',LIT,'Divine Liturgy in Spanish',null,['Spanish']],['17:00',VES,'Vespers']],'2026-12-13':[['10:00',LIT,'Divine Liturgy']]}},
+ u:[[6,'17:00',VES,'Vespers'],[0,'10:00',LIT,'Divine Liturgy','Hours at 9:40 AM']],
+ cv:CV,dt:{'2026-12-06':[['10:00',LIT,'Divine Liturgy','Hours at 9:40 AM']],'2026-12-12':[['17:00',VES,'Vespers']],'2026-12-13':[['10:00',LIT,'Divine Liturgy','Hours at 9:40 AM']]}},
 {id:'nativityelmhurst',n:'Nativity of the Ever-Virgin Mary Romanian Orthodox Church',j:'oca',sub:'Romanian Episcopate',b:'Queens',h:'Elmhurst',a:'42-14 74th St, Elmhurst, NY 11373',s:'https://www.oca.org/parishes/oca-ro-quesmc',ph:'718-565-2522',l:['Romanian'],
  u:[[0,'10:00',LIT,'Divine Liturgy','Matins at 9:30 AM']]},
-{id:'descent',n:'Descent of the Holy Spirit Romanian Orthodox Church',j:'oca',sub:'Romanian Episcopate',b:'Queens',h:'Ridgewood',a:'66-79 Forest Ave, Ridgewood, NY 11385',w:'http://www.bornewyork.org/',ph:'347-610-6476',l:['Romanian']},
-{id:'kimisis',n:'Kimisis Tis Theotokou Greek Orthodox Church',j:'goa',b:'Brooklyn',h:'South Slope',a:'224 18th St, Brooklyn, NY 11215',w:'https://www.kimisisbrooklyn.org/',s:'https://www.kimisisbrooklyn.org/community-calendar',ph:'718-788-0152',l:['Greek','English'],
+{id:'descent',n:'Descent of the Holy Spirit Romanian Orthodox Church',j:'oca',sub:'Romanian Episcopate',b:'Queens',h:'Ridgewood',a:'66-79 Forest Ave, Ridgewood, NY 11385',w:'https://www.facebook.com/NYCbiserica/',ph:'347-610-6476',l:['Romanian']},
+{id:'kimisis',n:'Kimisis Tis Theotokou Greek Orthodox Church',j:'goa',b:'Brooklyn',h:'South Slope',a:'224 18th St, Brooklyn, NY 11215',w:'https://www.kimisisbrooklyn.org/',s:'https://www.kimisisbrooklyn.org/',ph:'718-788-0152',l:['Greek','English'],
  u:[[0,'09:45',LIT,'Divine Liturgy','Orthros at 8:30 AM']]},
 {id:'holyfathers',n:'Holy Fathers Russian Orthodox Church',j:'rocor',cal:'old',b:'Manhattan',h:'Hamilton Heights',a:'524 W 153rd St, New York, NY 10031',s:'https://directory.synod.com/listing/467/holy-fathers-church/',ph:'212-281-3992',l:['Church Slavonic','English'],
  u:[[6,'18:00',VES,'All-Night Vigil'],[0,'09:00',LIT,'Divine Liturgy']]},
@@ -324,13 +328,13 @@ const P=[
  u:[[6,'18:00',VES,'Evening service and confession'],[0,'09:20',LIT,'Hours and Divine Liturgy']]},
 {id:'unexpectedjoy',n:'Church of the Mother of God “Unexpected Joy”',j:'rocor',cal:'old',b:'Staten Island',h:'Ward Hill',a:'190 Cebra Ave, Staten Island, NY 10304',w:'https://orthodoxchurchsi.com/',s:'https://orthodoxchurchsi.com/category/schedule',ph:'347-458-8501',l:['Church Slavonic','English'],note:'Served by visiting priests while the parish awaits a new rector.',
  u:[[0,'09:00',LIT,'Divine Liturgy','Hours and confession at 8:30 AM'],[3,'18:30',OTH,'Moleben and Akathist to the “Unexpected Joy” icon']]},
-{id:'demetriosjamaica',n:'St. Demetrios Greek Orthodox Church',j:'goa',b:'Queens',h:'Jamaica',a:'84-35 152nd St, Jamaica, NY 11432',w:'https://www.stdemetrios.ny.goarch.org/',s:'https://www.stdemetrios.ny.goarch.org/index/worship',ph:'718-291-2420',l:['Greek','English'],
+{id:'demetriosjamaica',n:'St. Demetrios Greek Orthodox Church',j:'goa',b:'Queens',h:'Jamaica',a:'84-35 152nd St, Jamaica, NY 11432',w:'https://www.stdemetrios.ny.goarch.org/',s:'https://www.stdemetrios.ny.goarch.org/index/worship',ph:'718-291-2420',l:['Greek','English'],note:'Summer hours, June 1 to September 1: on Sundays Orthros at 8 AM and Divine Liturgy at 9:30 AM, and weekday services at 8 AM.',
  u:[[0,'10:00',LIT,'Divine Liturgy','Orthros at 8:30 AM']],
  cv:['2026-12-20','2026-12-27'],dt:{'2026-12-20':[['10:00',LIT,'Divine Liturgy, Sunday before Nativity','Orthros at 8:30 AM']],'2026-12-24':[['08:00',LIT,'Vesperal Liturgy of St. Basil the Great'],['19:00',LIT,'Orthros and Divine Liturgy of Christmas']],'2026-12-25':[['09:30',LIT,'Divine Liturgy of the Nativity of Christ']],'2026-12-27':[['10:00',LIT,'Divine Liturgy, Sunday after Nativity','Orthros at 8:30 AM']]}},
 {id:'threehierarchs',n:'Three Hierarchs Greek Orthodox Church',j:'goa',b:'Brooklyn',h:'Midwood',a:'1724 Avenue P, Brooklyn, NY 11229',w:'https://threehierarchsbrooklynny.org/',s:'https://threehierarchsbrooklynny.org/service-schedule',ph:'718-339-0280',l:['Greek','English'],
  u:[[0,'10:00',LIT,'Divine Liturgy','Orthros at 8:45 AM']]},
 {id:'panteleimon',n:'St. Panteleimon Ukrainian Orthodox Parish',j:'uoc',b:'Brooklyn',h:'Midwood',a:'1724 Avenue P, Brooklyn, NY 11229',ph:'848-702-6481',l:['Ukrainian']},
-{id:'andrei',n:'St. Andrei Ukrainian Orthodox Parish',j:'uoc',b:'Queens',h:'Jamaica',a:'90-34 139th St, Jamaica, NY 11435',ph:'917-648-1772',l:['Ukrainian']},
+{id:'andrei',n:'St. Andrei Ukrainian Orthodox Parish',j:'uoc',b:'Queens',h:'Jamaica',a:'90-34 139th St, Jamaica, NY 11435',w:'http://sfantulandreiny.com/',ph:'917-648-1772',l:['Romanian']},
 {id:'newmartyrs',n:'Holy New Martyrs and Confessors of Russia Church',j:'rocor',cal:'old',b:'Brooklyn',h:'Bath Beach',a:'8645 18th Ave, Brooklyn, NY 11214',w:'https://www.brooklyn-church.org/',s:'https://www.brooklyn-church.org/raspisanie-bogosluzhenij.html',ph:'718-234-3448',l:['Church Slavonic'],
  u:[[6,'18:00',VES,'All-Night Vigil'],[0,'09:00',LIT,'Divine Liturgy']],
  cv:['2026-12-06','2026-12-31'],dt:{
@@ -413,18 +417,20 @@ const P=[
  '2026-12-31':[['18:00',OTH,'Akathist to the \u201cInexhaustible Chalice\u201d icon']]}},
 {id:'zoodohos',n:'Zoodohos Peghe Greek Orthodox Church',j:'goa',b:'Bronx',h:'Pelham Bay',a:'3573 Bruckner Blvd, Bronx, NY 10461',w:'https://www.zoodohospeghe.org/',s:'https://www.zoodohospeghe.org/zp-calendar',ph:'718-823-2030',l:['Greek','English'],
  u:[[0,'09:45',LIT,'Divine Liturgy','Orthros at 8:30 AM']],
- cv:CV,dt:{'2026-12-06':[['09:45',LIT,'Divine Liturgy','Orthros at 8:30 AM']],'2026-12-07':[['18:00',OTH,'Small Compline and Salutations to the Theotokos']],'2026-12-10':[['18:00',OTH,'Small Compline and Salutations to the Theotokos']],'2026-12-13':[['09:45',LIT,'Divine Liturgy','Orthros at 8:30 AM']]}},
+ cv:['2026-12-06','2026-12-23'],dt:{'2026-12-06':[['09:45',LIT,'Divine Liturgy','Orthros at 8:30 AM']],'2026-12-07':[['06:30',LIT,'Divine Liturgy for St. Athenagoras'],['18:00',OTH,'Small Compline and Salutations to the Theotokos']],'2026-12-08':[['08:00',LIT,'Orthros and Divine Liturgy for St. Patapios']],'2026-12-09':[['18:00',OTH,'Paraklesis to the Theotokos']],'2026-12-10':[['08:00',LIT,'Orthros and Divine Liturgy for Sts. Menas, Hermogenes and Eugraphos'],['18:00',OTH,'Small Compline and Salutations to the Theotokos']],'2026-12-11':[['08:00',LIT,'Orthros and Divine Liturgy for Sts. Daniel and Luke the Stylites'],['22:00',VES,'Vigil for St. Spyridon']],'2026-12-13':[['09:45',LIT,'Divine Liturgy','Orthros at 8:30 AM']],'2026-12-14':[['06:30',LIT,'Divine Liturgy for Sts. Thyrsos, Leucius and Callinicus'],['18:00',OTH,'Small Compline and Salutations to the Theotokos']],'2026-12-15':[['09:00',LIT,'Orthros and Divine Liturgy for St. Eleftherios']],'2026-12-16':[['08:00',LIT,'Orthros and Divine Liturgy for St. Modestos of Jerusalem'],['18:00',OTH,'Paraklesis to the Theotokos']],'2026-12-17':[['09:00',LIT,'Orthros and Divine Liturgy for St. Dionysios of Zakynthos'],['18:00',OTH,'Small Compline and Salutations to the Theotokos']],'2026-12-18':[['08:00',LIT,'Orthros and Divine Liturgy for St. Sebastian']],'2026-12-19':[['09:00',LIT,'Orthros and Divine Liturgy for St. Boniface']],'2026-12-20':[['09:45',LIT,'Divine Liturgy, Sunday before Nativity','Orthros at 8:30 AM']],'2026-12-22':[['09:00',LIT,'Orthros and Divine Liturgy for St. Anastasia']],'2026-12-23':[['08:00',LIT,'Orthros and Divine Liturgy for the Ten Martyrs of Crete']]}},
 {id:'georgebayside',n:'St. George Russian Orthodox Church',j:'mp',cal:'old',b:'Queens',h:'Bayside',a:'211-43 46th Ave, Bayside, NY 11361',w:'https://stgeorgerussianchurch.org/',s:'https://stgeorgerussianchurch.org/schedule/',ph:'516-923-1427',l:['English','Church Slavonic'],
  u:[[0,'10:00',LIT,'Divine Liturgy']],
  cv:['2026-12-06','2026-12-31'],dt:{'2026-12-06':[['10:00',LIT,'Divine Liturgy']],'2026-12-12':[['11:00',OTH,'Moleben and Panikhida, with confession']],'2026-12-13':[['10:00',LIT,'Divine Liturgy for St. Andrew']],'2026-12-20':[['10:00',LIT,'Divine Liturgy']],'2026-12-26':[['11:00',OTH,'Moleben and Panikhida, with confession']],'2026-12-27':[['10:00',LIT,'Divine Liturgy, Sunday of the Forefathers']]}},
 {id:'forerunner',n:'Cathedral of St. John the Forerunner',j:'goa',cal:'old',b:'Brooklyn',h:'Sheepshead Bay',a:'2016 Voorhies Ave, Brooklyn, NY 11235',w:'https://stjohnbrooklyn.com/',s:'https://stjohnbrooklyn.com/raspisanie-bogosluzhenij/',ph:'929-444-5544',l:['Church Slavonic'],ln:'Church Slavonic, in a Russian-speaking parish',
  u:[[6,'17:00',VES,'All-Night Vigil'],[0,'09:30',LIT,'Divine Liturgy']],
  cv:CV,dt:{'2026-12-06':[['09:30',LIT,'Divine Liturgy for St. Alexander Nevsky']],'2026-12-11':[['18:00',OTH,'Akathist and moleben before the relics of St. Matrona of Moscow']],'2026-12-12':[['17:00',VES,'All-Night Vigil']],'2026-12-13':[['09:30',LIT,'Divine Liturgy for St. Andrew']]}},
-{id:'nino',n:'St. Nino Georgian Orthodox Mission',j:'oca',sub:'Georgian mission',b:'Brooklyn',h:'Brooklyn',a:'',ph:'973-601-7098',l:['Georgian']},
+{id:'nino',n:'St. Nino Georgian Orthodox Mission',j:'oca',sub:'Georgian mission',b:'Brooklyn',h:'Brooklyn',a:'',w:'https://www.stninochurch.com/',ph:'973-262-4462',l:['Georgian']},
 {id:'chalice',n:'Church of the Mother of God “Inexhaustible Chalice”',j:'rocor',cal:'old',b:'Brooklyn',h:'Brighton Beach',a:'3117 Coney Island Ave, Brooklyn, NY 11235',ph:'718-769-0983',l:['Church Slavonic']},
-{id:'trinitysi',n:'Holy Trinity and St. Nicholas Greek Orthodox Church',j:'goa',b:'Staten Island',h:'New Springville',a:'1641 Richmond Ave, Staten Island, NY 10314',w:'https://www.htsaintnicholas.ny.goarch.org/',s:'https://www.htsaintnicholas.ny.goarch.org/',ph:'718-494-0658',l:['Greek','English'],
- u:[[0,'10:00',LIT,'Divine Liturgy']]},
-{id:'irene',n:'Monastery of St. Irene Chrysovalantou',j:'ep',b:'Queens',h:'Astoria',a:'36-07 23rd Ave, Astoria, NY 11105',w:'https://www.stirene.org/',ph:'718-626-6225',l:['Greek','English'],note:'Patriarchal monastery. The church is open daily from 8 AM to 8 PM.'},
+{id:'trinitysi',n:'Holy Trinity and St. Nicholas Greek Orthodox Church',j:'goa',b:'Staten Island',h:'New Springville',a:'1641 Richmond Ave, Staten Island, NY 10314',w:'https://htsngoc.org/',s:'https://htsngoc.org/our-calendar/',ph:'718-494-0658',l:['Greek','English'],
+ u:[[0,'10:00',LIT,'Divine Liturgy','Orthros at 8:30 AM']],
+ cv:['2026-12-06','2026-12-31'],dt:{'2026-12-06':[['10:00',LIT,'Divine Liturgy for St. Nicholas','Orthros at 8:30 AM']],'2026-12-13':[['10:00',LIT,'Divine Liturgy','Orthros at 8:30 AM']],'2026-12-16':[['18:00',OTH,'Holy Unction']],'2026-12-20':[['10:00',LIT,'Divine Liturgy, Sunday before Nativity','Orthros at 8:30 AM']],'2026-12-24':[['08:00',OTH,'Great Hours'],['09:00',LIT,'Vespers and Divine Liturgy of St. Basil']],'2026-12-25':[['10:00',LIT,'Divine Liturgy of the Nativity of Christ','Orthros at 9:00 AM']],'2026-12-27':[['10:00',LIT,'Divine Liturgy, Sunday after Nativity','Orthros at 8:30 AM']]}},
+{id:'irene',n:'Monastery of St. Irene Chrysovalantou',j:'ep',b:'Queens',h:'Astoria',a:'36-07 23rd Ave, Astoria, NY 11105',w:'https://www.stirene.org/',s:'https://www.stirene.org/',ph:'718-626-6225',l:['Greek','English'],note:'Patriarchal monastery. The church is open daily from 8 AM to 8 PM.',
+ u:[[6,'08:30',LIT,'Matins and Divine Liturgy'],[0,'08:30',LIT,'Matins and Divine Liturgy'],[3,'19:00',OTH,'Paraklesis to St. Irene Chrysovalantou'],[[0,1,2,3,4,5,6],'19:00',VES,'Vespers']]},
 {id:'gregory',n:'Parish of St. Gregory the Theologian',j:'rocor',cal:'old',b:'Manhattan',h:'Morningside Heights',a:'3041 Broadway, New York, NY 10027',l:[]}
 ];
 const FEAST={
@@ -556,10 +562,10 @@ function renderDay(){
  $('list').innerHTML=h;
  const np=P.filter(p=>okP(p)&&!hasTimes(p)&&langHit(p.l));
  $('np').hidden=!np.length;
- $('npSum').textContent=`${np.length} more ${np.length===1?'parish does':'parishes do'} not post service times online`;
- $('npList').innerHTML=np.map(p=>`<li><b>${nameLink(p)}</b><span>${esc(where(p))}</span><span>${p.ph?esc(p.ph):'No phone listed'}</span></li>`).join('');
+ $('npSum').textContent=`${np.length} more ${np.length===1?'parish does':'parishes do'} not post regular service times online`;
+ $('npList').innerHTML=np.map(p=>`<li><b>${nameLink(p)}</b><span>${esc(where(p))}</span><span>${p.s?ext(p.s,'Schedule')+' ':''}${p.ph?esc(p.ph):'No phone listed'}</span></li>`).join('');
 }
-const dayWord=(d,wk)=>{if(Array.isArray(d)){if(d.length===7)return'Daily';if(d.join()==='1,2,3,4,5')return'Weekdays';return d.map(x=>DAYS[x]+'s').join(', ')}return(wk?andList(wk.map(n=>['','1st','2nd','3rd','4th','5th'][n]))+' ':'')+DAYS[d]+'s'};
+const dayWord=(d,wk)=>{if(Array.isArray(d)){if(d.length===7)return'Daily';if(d.join()==='1,2,3,4,5')return'Weekdays';return d.map(x=>DAYS[x]+'s').join(', ')}return wk?andList(wk.map(n=>['','1st','2nd','3rd','4th','5th'][n]))+' '+DAYS[d]+' of the month':DAYS[d]+'s'};
 const dkey=d=>Array.isArray(d)?Math.min.apply(null,d)+.5:d;
 const usual=p=>(p.u||[]).slice().sort((a,b)=>dkey(a[0])-dkey(b[0])||mins(a[1])-mins(b[1])).map(u=>`<li><span class="tm">${esc(dayWord(u[0],u[5]))} ${tstr(u[1])}</span> ${esc(u[3])}${u[4]?`<span class="pre">${esc(u[4])}</span>`:''}</li>`).join('');
 function card(p){
@@ -569,7 +575,7 @@ function card(p){
  `<div class="meta"><span>${esc(p.h)}</span>${p.a?`<span>${ext(mapUrl(p),esc(p.a))}</span>`:''}${p.ph?`<span>${esc(p.ph)}</span>`:''}</div>`+
  (langs?`<div class="meta"><span>${esc(langs)}</span></div>`:'')+
  (p.note?`<p class="nt">${esc(p.note)}</p>`:'')+'</div><div>'+
- (p.u&&p.u.length?`<ul class="us">${usual(p)}</ul>`:`<p class="nt">Service times are not posted online.${p.ph?' Call ahead.':''}</p>`)+
+ (p.u&&p.u.length?`<ul class="us">${usual(p)}</ul>`:`<p class="nt">${p.s?'See the parish’s own schedule for times.':'Service times are not posted online.'+(p.ph?' Call ahead.':'')}</p>`)+
  `<div class="lk">${p.s?ext(p.s,'Schedule'):''}${p.w?ext(p.w,'Website'):''}${pinLink(p)}</div></div></article>`;
 }
 /*SEARCH*/
@@ -612,7 +618,7 @@ function popHTML(g){
  return g.ps.map(p=>{
   const ss=svcFor(p,d).sort((a,b)=>mins(a.t)-mins(b.t));
   const langs=p.ln||(p.l&&p.l.length?andList(p.l):'');
-  const list=ss.length?`<ul>${ss.map(s=>`<li${today&&isPast(s.t,now)?' class="was"':''}><b>${tstr(s.t)}</b>${esc(s.s)}</li>`).join('')}</ul>`:`<p class="pm" style="margin:8px 0 0">${hasTimes(p)?'No services listed for '+esc(label)+'.':'Service times are not posted online.'+(p.ph?' Call '+esc(p.ph)+'.':'')}</p>`;
+  const list=ss.length?`<ul>${ss.map(s=>`<li${today&&isPast(s.t,now)?' class="was"':''}><b>${tstr(s.t)}</b>${esc(s.s)}</li>`).join('')}</ul>`:`<p class="pm" style="margin:8px 0 0">${hasTimes(p)?'No services listed for '+esc(label)+'.':p.s?'See the parish’s own schedule for times.':'Service times are not posted online.'+(p.ph?' Call '+esc(p.ph)+'.':'')}</p>`;
   return `<div class="pop"><h4>${nameLink(p)}</h4><div class="pm">${esc(JS[p.j])}${p.sub?', '+esc(p.sub):''}, ${esc(p.h)}${p.cal==='old'?' <span class="oc">Old calendar</span>':''}</div>${langs?`<div class="pm">${esc(langs)}</div>`:''}${list}<div class="pl">${(p.s||p.w)?ext(p.s||p.w,'Schedule'):''}${p.a?ext(dirUrl(p),'Directions'):''}${p.ph?`<span>${esc(p.ph)}</span>`:''}</div></div>`;
  }).join('');
 }
