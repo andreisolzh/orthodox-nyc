@@ -3,6 +3,7 @@
  "bronx",
  "brooklyn",
  "carpatho-russian",
+ "georgian-orthodox",
  "greek-orthodox",
  "manhattan",
  "oca",
@@ -10,7 +11,6 @@
  "queens",
  "romanian-orthodox",
  "russian-orthodox",
- "serbian-orthodox",
  "staten-island",
  "ukrainian-orthodox"
 ]
