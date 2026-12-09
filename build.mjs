@@ -392,7 +392,7 @@ let home = src;
 const swap = (from, to) => { if (!home.includes(from)) throw new Error('Home page: could not find ' + from.slice(0, 60)); home = home.replace(from, to); };
 const homeDesc = "Today's Liturgies, Vespers and other services at the Orthodox churches of Manhattan, Brooklyn, Queens, the Bronx and Staten Island, with languages, a map and each parish's schedule.";
 swap('<title>Orthodox NYC</title>', headTags({
-  url: SITE + '/', title: 'Orthodox NYC: service times at the Orthodox churches of New York City', ogTitle: 'Orthodox NYC', desc: homeDesc,
+  url: SITE + '/', title: 'Orthodox NYC: Service Times', ogTitle: 'Orthodox NYC', desc: homeDesc,
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Orthodox NYC', url: SITE + '/', description: homeDesc, inLanguage: 'en' },
 }) + `\n<style>${CSS_FOOT}\n</style>`);
 swap('const PAGES=null;', `const PAGES=${JSON.stringify(Object.fromEntries(P.map(p => [p.id, slugs[p.id]])))};`);
